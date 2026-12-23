@@ -41,6 +41,7 @@ With Decker's k_dil the WF1 error is in the shape of the CO decay, not its level
 | `ponderosa_er.py` -> `ponderosa_er.csv` | Ponderosa pine emission ratios (ppbv per ppmv CO) from NEIVA v1.0: mean of FLAME-4 (Hatch 2015/2017, Stockwell 2015) and FIREX-lab (Koss 2018, Selimovic 2018), as Decker et al. (2019, 2021); isomer sums / PTR fragments that double count are dropped; catechol (1.2) and methylcatechol (0.4) added from Decker 2021; species routed to the baseline mechanism (explicit, carbon-conserving lumps, IVOC bins by C*) with `NEIVATranslation/neiva_map.py`; MVK, MACR, 2-butenal and HCN kept explicit. Needs `NEIVA_DIR`. |
 | `extract_obs.py` -> `plume_obs.csv` | FIREX-AQ plume-centre ("top 5 % CO", Peng et al. 2020) means per transect: met, CO, O3, NOx, HONO, NOy, PAN, phenolics, jNO2, aerosol N/S/V. Reads the DC-8 merge (R4) and Twin Otter (N48) ICARTT files from the NASA ASDC archive (Earthdata login). |
 | `build_plume_decks.py` | Writes all decks; `case_summary.csv` records the values used. Needs `TUV_DIR` (TUV 5.4). |
+| `compare_decker_model.py` | Compares with Decker's own model results that can be computed from concentrations (phenolics remaining, NOx remaining at sunrise, WF2 NOz split at sunset / sunrise); writes `model_vs_decker_model.csv`. |
 | `compare_decker.py` | Interpolates each run to the transect ages (transect time - Decker SI Table S2 emission time) and writes `model_vs_obs.csv` and `stats_vs_decker.csv` (Table S7-style mean/median absolute errors next to Decker's, plus dX/dCO biases). |
 
 ## Choices made in the decks
@@ -96,3 +97,43 @@ python3 build_plume_decks.py
 # run each deck (InorganicInputDecks/<deck> copied to ./InorganicInputDecks, output in ./OutputFiles), then
 python3 compare_decker.py /path/to/runs          # runs/<deck>/OutputFiles/GasOut*.txt
 ```
+
+## Comparison with Decker's model results (`compare_decker_model.py`)
+
+Decker's budget results (oxidation fractions by OH / O3 / NO3, nitrocatechol yields) need reaction rates, which ASP
+does not write; these diagnostics use concentrations only (dX/dCO, so dilution cancels). Decker-value decks shown;
+the observation-matched variants differ by a few percent.
+
+Phenolics remaining unoxidised at the end of the run (%):
+
+| | WF1 | WF2 | Dark | Castle | Cow |
+|---|---|---|---|---|---|
+| F0AM (Decker) | 69 | 48 | 61 | (diluted to background; no value) | 8 |
+| baseline | 90 | 88 | 95 | 82 | 54 |
+| CB6r5 | 79 | 69 | 87 | 45 | 2 |
+| CRACMM2 / 3 | 94 / 93 | 93 / 93 | 97 / 97 | 86 / 86 | 56 / 53 |
+| GCHEM | 39 | 83 | 93 | 0 | 0 |
+| MCM331 | 93 | 87 | 95 | 77 | 38 |
+| MOZT1 | 94 | 90 | 93 | 96 | 92 |
+| SAPRC07TC / TIC | 76 / 76 | 65 / 65 | 86 / 86 | 47 / 46 | 1 / 0 |
+
+WF2 NOz split (% of NOz; PNs include PNA):
+
+| | sunset PNs | sunrise PNs | sunrise HNO3 | sunrise nitrophenolics |
+|---|---|---|---|---|
+| F0AM (Decker) | 71 +- 6 | 17 +- 2 | 31 +- 1 | 29 +- 1 |
+| ASP, 9 mechanisms | 44-81 (68-81 without MOZT1) | 25-74 | 13-74 | 0-16 (explicit only in CB6r5, GCHEM, MCM331, SAPRC07) |
+
+NOx + HONO remaining at sunrise: Decker 13-57 % across the overnight runs; ASP WF2 50-77 %, Dark 53-89 %, Cow 37-69 %.
+
+Reading: the daytime NOz (PAN-dominated at sunset) agrees, but overnight the ASP mechanisms oxidise phenolics much
+less than Decker's MCM + expanded phenolic chemistry, so less NO2 goes to nitrophenolics and NO3 products, PANs
+stay the main NOz reservoir and more NOx remains at sunrise. Even ASP's MCM331 deck (without Decker's phenolic
+additions, and with catechols lumped into cresol in the baseline emissions) keeps 87 % of WF2 phenolics. CB6r5 and
+SAPRC07 come closest for phenolics at Cow; GCHEM removes phenolics fastest but its NPHEN stays ~0.
+
+The N budget closes to within 0-16 % of NOz (residual = particle nitrate + ungrouped N species). Two corrections
+are applied in the script: ASP's PN group excludes HO2NO2/PNA (added back, as Decker counts PANs + PNA), and the
+MCM331 `NitrateGroups.in` wrongly lists **HCN** as an alkyl nitrate (subtracted). The HCN entry makes `dTotANs/dCO`
+in `EnhanceRatios.txt` wrong for every MCM331 deck (including `Williams_MCM331`); it should be fixed in
+`make_nitrate_groups.py`.
