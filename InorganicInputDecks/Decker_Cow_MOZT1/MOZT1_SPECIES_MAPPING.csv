@@ -1,0 +1,66 @@
+paper_species,mapping_key,initial_ppb,background_ppb,MOZART-T1_representation,basis_note
+CO,CO,2618,70,CO,direct
+CO2,CO2,423671,390000,CO2,direct
+NO,NO,16.8,0,NO,direct
+NO2,NO2,4.2,0.06,NO2,direct
+O3,O3,43.2,60.7,O3,direct
+H2O2,H2O2,0.755,0.755,H2O2,direct
+HONO,HONO,22.5,0,HONO,direct
+SO2,SO2,15.898,0.12,SO2,direct
+HNO3,HNO3,0.41,0.41,HNO3,direct
+HCl,HCl,0.966405,0,HCl,direct
+NH3,NH3,55.329,0.001,NH3,direct
+H2,H2,0,0,H2,direct
+CH4,CH4,2092.65,1900,CH4,direct
+HCHO,HCHO,72.8134,0,CH2O,explicit
+MEOH,MEOH,57.1527,0,CH3OH,explicit
+Formic_Acid,FACD,11.2535,0,HCOOH,explicit
+HCN,HCN,13.6692,0,HCN,direct
+ETHE,ETH,67.9873,0,C2H4,explicit
+Ethane,ETHA,19.6911,0,C2H6,explicit
+Acetaldehyde,ALD2,32.0592,0,CH3CHO,explicit
+ETOH,ETOH,0.804156,0,C2H5OH,explicit
+Acetic_Acid,AACD,47.0537,0,CH3COOH,explicit
+GLY,GLY,5.06305,0,GLYOXAL,explicit
+Acetylene,ETHY,22.7398,0,C2H2,explicit
+Propene,Propene,17.551,0,C3H6,explicit
+Propane,PRPA,4.16257,0,C3H8,explicit
+ACR,Acrolein,9.54088,0,MACR,no acrolein in T1: unsaturated carbonyl MACR (kOH 2.9e-11 vs 2.0e-11)
+Propanal,Propanal,0.152702,0,CH3CHO,no propanal in T1: acetaldehyde (kOH 1.5e-11 vs 2.0e-11)
+Acetone,Acetone,4.64284,0,CH3COCH3,explicit
+NPROPOL,nPropanol,0,0,C2H5OH,no C3+ alcohol in T1: ethanol
+MGLY,MGLY,4.75722,0,CH3COCHO,explicit
+Butadiene,Butadiene,3.3243,0,BIGENE,no butadiene in T1: BIGENE
+1-Butene,1-Butene,3.99226,0,BIGENE,BIGENE = C4+ alkenes
+cis-2-Butene,2-Butene,0.698646,0,BIGENE,BIGENE
+trans-2-Butene,2-Butene,0.984247,0,BIGENE,BIGENE
+i-Butene,iButene,1.85794,0,BIGENE,BIGENE
+n-Butane,Butane,1.31205,0,BIGALK,BIGALK = C4+ alkanes
+i-Butane,Butane,0.422525,0,BIGALK,BIGALK = C4+ alkanes
+Butanal,Butanal,0.365447,0,CH3CHO,no higher aldehyde in T1: acetaldehyde
+MEK,MEK,1.47134,0,MEK,explicit
+NBUTOL,nButanol,0.348597,0,C2H5OH,no C3+ alcohol in T1: ethanol
+ISOP,ISOP,3.85207,0,ISOP,explicit
+FURAN,Furan,24.2457,0,BIGENE,no furan in T1: BIGENE (kOH 4e-11)
+ALD,RACM_ALD,2.91396,0,CH3CHO,higher aldehydes -> acetaldehyde
+API,APIN,3.59124,0,APIN,explicit
+BALD,Benzaldehyde,0.664294,0,BZALD,explicit
+BEN,Benzene,6.18945,0,BENZENE,explicit
+DIEN,Butadiene,25.661,0,BIGENE,no butadiene in T1: BIGENE
+HC5,RACM_HC5,1.98835,0,BIGALK,RACM2 HC5
+KET,RACM_KET,1.65601,0,MEK,RACM2 KET
+LIM,TERP,7.94986,0,0.5 APIN + 0.5 LIMON,monoterpenes split 50/50 between APIN and LIMON
+OLI,RACM_OLI,6.08822,0,BIGENE,internal olefins
+OLT,RACM_OLT,12.2327,0,C3H6,terminal olefins as propene
+PHEN,Phenol,5.41832,0,PHENOL,explicit
+ROH,RACM_ROH,0,0,C2H5OH,C3+ alcohols
+TOL,TOL,3.4395,0,TOLUENE,explicit
+XYM,Xylene,6.03057,0,XYLENES,explicit
+XYP,Xylene,0,0,XYLENES,explicit
+XYO,Xylene,0.442916,0,XYLENES,explicit
+HOCH2CHO,GLYD,10.4765,0,GLYALD,explicit
+ACETOL,Hydroxyacetone,6.28839,0,HYAC,explicit
+BIACET,Biacetyl,1.78974,0,1.33 CH3COCHO,biacetyl: 1.33 MGLY (kOH-weighted)
+PAN,PAN,0.03,0.03,PAN,direct
+PPN,PPN,0.003,0.003,PAN,no PPN in T1: PAN
+CH3NO3,CH3NO3,0.00670032,0,ONITR,organic nitrates (ASP placeholder species CH3NO3 stays empty)

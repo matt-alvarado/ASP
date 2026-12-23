@@ -1,0 +1,75 @@
+# Published plume box-model cases
+
+ASP Lagrangian-parcel decks for wildfire plumes that already have published box-model results, so that the baseline
+mechanism and the added mechanisms (CB6r5, CRACMM2, CRACMM3, GCHEM, MCM331, MOZT1, SAPRC07TC, SAPRC07TIC) can be
+compared with those results and with the observations.
+
+Currently included: **Decker et al. (2021)**, ACP 21, 16293, doi:10.5194/acp-21-16293-2021: F0AM / MCM v3.3.1 (plus
+expanded phenolic chemistry) runs for four FIREX-AQ 2019 plumes and one photolysis-off twin.
+
+| Case   | Fire / aircraft                  | Start (UTC, emission time) | Run    | k_dil (s-1) | J x   |
+|--------|----------------------------------|----------------------------|--------|-------------|-------|
+| WF1    | Williams Flats, WA / NASA DC-8   | 2019-08-07 23:01:04        | 240 min | 11.7e-5    | 0.04  |
+| WF2    | Williams Flats, WA / NASA DC-8   | 2019-08-08 00:36:01        | to sunrise (740 min) | 1.6e-5 | 0.04 |
+| Dark   | as WF2, photolysis off           | as WF2                     | as WF2 | 1.6e-5      | 0     |
+| Castle | Castle, AZ / NOAA Twin Otter     | 2019-08-22 01:01:41        | 156 min | 46e-5      | 0.71  |
+| Cow    | 204 Cow, OR / NOAA Twin Otter    | 2019-08-29 01:30:59        | to sunrise (720 min) | 7.6e-5 | 0.66 |
+
+Decks: `InorganicInputDecks/Decker_<CASE>/` (baseline) and `InorganicInputDecks/Decker_<CASE>_<MECH>/`.
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `ponderosa_er.py` -> `ponderosa_er.csv` | Ponderosa pine emission ratios (ppbv per ppmv CO) from NEIVA v1.0: mean of FLAME-4 (Hatch 2015/2017, Stockwell 2015) and FIREX-lab (Koss 2018, Selimovic 2018), as Decker et al. (2019, 2021); isomer sums / PTR fragments that double count are dropped; catechol (1.2) and methylcatechol (0.4) added from Decker 2021; species routed to the baseline mechanism (explicit, carbon-conserving lumps, IVOC bins by C*) with `NEIVATranslation/neiva_map.py`; MVK, MACR, 2-butenal and HCN kept explicit. Needs `NEIVA_DIR`. |
+| `extract_obs.py` -> `plume_obs.csv` | FIREX-AQ plume-centre ("top 5 % CO", Peng et al. 2020) means per transect: met, CO, O3, NOx, HONO, NOy, PAN, phenolics, jNO2, aerosol N/S/V. Reads the DC-8 merge (R4) and Twin Otter (N48) ICARTT files from the NASA ASDC archive (Earthdata login). |
+| `build_plume_decks.py` | Writes all decks; `case_summary.csv` records the values used. Needs `TUV_DIR` (TUV 5.4). |
+| `compare_decker.py` | Interpolates each run to the transect ages (transect time - Decker SI Table S2 emission time) and writes `model_vs_obs.csv` and `stats_vs_decker.csv` (Table S7-style mean/median absolute errors next to Decker's, plus dX/dCO biases). |
+
+## Choices made in the decks
+
+* **Initial and background CO, NO, NO2, HONO, O3, k_dil, start times, run lengths, photolysis attenuation**: Decker SI
+  Tables S2, S3, S5 and Sects. 2.3, 2.3.2, exactly as published.
+* **BBVOCs**: ER x initial excess CO (Decker Eq. 1), zero background. NH3, SO2, HCl, CH4, CO2 likewise, on top of the
+  template background.
+* **Dilution**: constant first-order k_dil, applied to every species with the observed background, via a **negative
+  mixing parameter** in `ASPInputDeck.in` (T_mix = |value| = 1/k_dil). This needs the common_ASP `asp_v2.2.2` change to
+  `DevelopmentDriver.f90`; positive values keep the original T_mix = 2t + b behaviour (checked: the WilliamsFlats deck
+  gives identical output before and after).
+* **Deposition**: off (inversion height 1000 km); the plumes are aloft.
+* **T, P, RH**: median plume-centre values of the case's transects (`plume_obs.csv`).
+* **Photolysis**: TUV 5.4 clear-sky table at the fire (lat, lon, ground elevation) and the observed plume altitude,
+  UT date of the start, every column x Decker's plume-centre jNO2 attenuation factor (0 for Dark). Decker used measured
+  plume-centre J-values (20 of them on the DC-8); the single scale factor is an approximation.
+* **Aerosol**: one smoke mode with the FIREX-AQ Williams Flats composition (from the `WilliamsFlats` deck); Nt, Dg, sigma
+  from a lognormal fit to the first transect's STP N/S/V, converted to ambient and scaled to emission by the CO dilution
+  ratio. Volume is consistent with CO; number is a lower bound (coagulation before the first transect is not undone).
+  Decker used the measured surface area with fixed uptake coefficients; ASP computes uptake on its own size distribution.
+* **Mechanism decks**: mapped from the baseline deck with the same rules as `WilliamsFlatsTranslation/` (lumping,
+  organic-aerosol mapping, photolysis columns rebuilt from the case's table).
+
+## Known issues
+
+* **Initial CO vs. archived observations.** Decker's initial plume-centre CO (WF1 8.26, WF2 8.33, Castle 1.95,
+  Cow 2.62 ppmv) with their k_dil puts the model 20-60 % above the archived top-5 % CO at the transect ages (WF2: the
+  model starts at 8.3 ppm; no 1 Hz CO value in any WF2 transect exceeds 6.3 ppm in the R4 merge, DACOM and LGR agree
+  within 1 %). Decker's Table S7 reports CO errors of only 3-13 %, so their observations or ages are not reproduced by
+  `extract_obs.py`. The absolute errors in `stats_vs_decker.csv` are therefore not directly comparable with Table S7;
+  the dX/dCO comparisons are less sensitive to this.
+* Decker constrained the model to a subset of transects (bold in SI Table S2; bolding lost in the text extraction). All
+  transects are compared here.
+* MOZART-T1 (2017 WRF-Chem T1) has no HONO chemistry: HONO is a passive species in the MOZT1 decks, so the large
+  initial HONO gives no OH. This is a property of the mechanism, not of the deck.
+* SAPRC07TC/TIC: the smoke mode's lowest-volatility POA bin (VLVPO1) is carried with the AERO7 rows copied from
+  CB6r5 (partitioning only). CRACMM2/3: the C* >= 1e4 particle bin (VROCP4OXY2) has no particle phase and is dropped.
+
+## Reproduce
+
+```bash
+export NEIVA_DIR=/path/to/NEIVA TUV_DIR=/path/to/TUV/V5.4
+python3 ponderosa_er.py
+python3 extract_obs.py /path/to/firexaq_ict      # DC-8 merge R4 + Twin Otter files (see CASES in the script)
+python3 build_plume_decks.py
+# run each deck (InorganicInputDecks/<deck> copied to ./InorganicInputDecks, output in ./OutputFiles), then
+python3 compare_decker.py /path/to/runs          # runs/<deck>/OutputFiles/GasOut*.txt
+```

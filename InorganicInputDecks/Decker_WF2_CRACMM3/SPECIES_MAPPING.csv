@@ -1,0 +1,66 @@
+paper_species,mapping_key,initial_ppb,background_ppb,CRACMM3_representation,basis_note
+CO,CO,8329,80,CO,direct
+CO2,CO2,499006,390000,CO2,direct
+NO,NO,57,0,NO,direct
+NO2,NO2,0,0.1,NO2,direct
+O3,O3,38.3,84.2,O3,direct
+H2O2,H2O2,0.755,0.755,H2O2,direct
+HONO,HONO,30,0,HONO,direct
+SO2,SO2,51.2002,0.12,SO2,direct
+HNO3,HNO3,0.41,0.41,HNO3,direct
+HCl,HCl,3.12868,0,HCl,direct
+NH3,NH3,179.122,0.001,NH3,direct
+H2,H2,0,0,H2,direct
+CH4,CH4,2523.7,1900,CH4,direct
+HCHO,HCHO,235.729,0,HCHO,explicit
+MEOH,MEOH,185.028,0,MOH,explicit
+Formic_Acid,FACD,36.4327,0,ORA1,explicit
+HCN,HCN,44.2532,0,HCN,direct
+ETHE,ETH,220.105,0,ETE,explicit
+Ethane,ETHA,63.7488,0,ETH,explicit (ethane)
+Acetaldehyde,ALD2,103.79,0,ACD,explicit
+ETOH,ETOH,2.60341,0,EOH,explicit
+Acetic_Acid,AACD,152.333,0,ORA2,explicit
+GLY,GLY,16.3913,0,GLY,explicit
+Acetylene,ETHY,73.6188,0,ACE,explicit
+Propene,Propene,56.8202,0,OLT,terminal olefins
+Propane,PRPA,13.4761,0,HC3,HC3: kOH < 3.4e-12 alkanes (propane...)
+ACR,Acrolein,30.8881,0,ACRO,explicit
+Propanal,Propanal,0.494363,0,ALD,C3+ aldehydes
+Acetone,Acetone,15.0309,0,ACT,explicit
+NPROPOL,nPropanol,0,0,ROH,C3+ alcohols
+MGLY,MGLY,15.4012,0,MGLY,explicit
+Butadiene,Butadiene,10.7622,0,BDE13,explicit
+1-Butene,1-Butene,12.9247,0,OLT,terminal olefin
+cis-2-Butene,2-Butene,2.26183,0,OLI,internal olefin
+trans-2-Butene,2-Butene,3.18644,0,OLI,internal olefin
+i-Butene,iButene,6.01497,0,OLT,terminal olefin (isobutene)
+n-Butane,Butane,4.24767,0,HC3,kOH 2.4e-12 < 3.4e-12: HC3
+i-Butane,Butane,1.3679,0,HC3,kOH 2.4e-12 < 3.4e-12: HC3
+Butanal,Butanal,1.18311,0,ALD,C3+ aldehydes
+MEK,MEK,4.76337,0,MEK,explicit
+NBUTOL,nButanol,1.12856,0,ROH,C3+ alcohols
+ISOP,ISOP,12.4708,0,ISO,explicit
+FURAN,Furan,78.4941,0,FURAN,explicit
+ALD,RACM_ALD,9.43378,0,ALD,identical lump
+API,APIN,11.6264,0,API,alpha-pinene and other cyclic terpenes
+BALD,Benzaldehyde,2.15061,0,BALD,explicit
+BEN,Benzene,20.038,0,BEN,explicit
+DIEN,Butadiene,83.0759,0,BDE13,explicit
+HC5,RACM_HC5,6.43717,0,HC5,identical lump
+KET,RACM_KET,5.36122,0,KET,identical lump
+LIM,TERP,25.7372,0,0.5 API + 0.5 LIM,"monoterpenes split 50/50 between API (cyclic, one C=C) and LIM (limonene-like)"
+OLI,RACM_OLI,19.7103,0,OLI,identical lump
+OLT,RACM_OLT,39.6027,0,OLT,identical lump
+PHEN,Phenol,17.5415,0,PHEN,explicit
+ROH,RACM_ROH,0,0,ROH,identical lump
+TOL,TOL,11.1352,0,TOL,explicit
+XYM,Xylene,19.5236,0,XYL,explicit lump
+XYP,Xylene,0,0,XYL,explicit lump
+XYO,Xylene,1.43392,0,XYL,explicit lump
+HOCH2CHO,GLYD,33.9171,0,HKET,RACM2/CRACMM HKET = hydroxy ketones incl. glycolaldehyde
+ACETOL,Hydroxyacetone,20.3583,0,HKET,explicit lump
+BIACET,Biacetyl,5.79416,0,1.33 MGLY,biacetyl: 1.33 MGLY (kOH-weighted)
+PAN,PAN,0.03,0.03,PAN,direct
+PPN,PPN,0.003,0.003,PPN,explicit
+CH3NO3,CH3NO3,0.0216919,0,ONIT,organic nitrates
