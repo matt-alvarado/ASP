@@ -52,7 +52,7 @@ KET,RACM_KET,0.879762,0,PRD2,RACM2 KET (kOH 1.2e-11) -> PRD2
 LIM,TERP,4.2234,0,TERP,SAPRC TERP = other monoterpenes
 OLI,RACM_OLI,3.2344,0,OLE2,internal olefins -> OLE2
 OLT,RACM_OLT,6.4987,0,OLE1,terminal olefins -> OLE1
-PHEN,Phenol,2.87851,0,CRES,CRES = phenols and cresols
+PHEN,Phenol,0.895188,0,CRES,CRES = phenols and cresols
 ROH,RACM_ROH,0,0,ALK4,C3+ alcohols -> ALK4
 TOL,TOL,1.82725,0,TOLUENE,explicit
 XYM,Xylene,3.20377,0,0.3333 MXYL + 0.3333 OXYL + 0.3333 PXYL,xylene isomers split equally

@@ -71,7 +71,7 @@ ALD,ALD,1.54806,0,"lumped species kept, baseline chemistry"
 API,APINENE,1.90786,0,renamed to MCM species
 BALD,BENZAL,0.35291,0,renamed to MCM species
 BEN,BENZENE,3.28818,0,renamed to MCM species
-CSL,CSL,7.85413,0,"lumped species kept, baseline chemistry"
+CSL,CSL,7.94267,0,"lumped species kept, baseline chemistry"
 DCB1,DCB1,0,0,"lumped species kept, baseline chemistry"
 DCB2,DCB2,0,0,"lumped species kept, baseline chemistry"
 DCB3,DCB3,0,0,"lumped species kept, baseline chemistry"
@@ -86,7 +86,7 @@ MCT,MCT,0,0,"lumped species kept, baseline chemistry"
 OLI,OLI,3.2344,0,"lumped species kept, baseline chemistry"
 OLT,OLT,6.4987,0,"lumped species kept, baseline chemistry"
 ORA2,ORA2,0,0,"lumped species kept, baseline chemistry"
-PHEN,PHENOL,2.87851,0,renamed to MCM species
+PHEN,PHENOL,0.895188,0,renamed to MCM species
 ROH,ROH,0,0,"lumped species kept, baseline chemistry"
 TOL,TOLUENE,1.82725,0,renamed to MCM species
 UALD,UALD,0,0,"lumped species kept, baseline chemistry"

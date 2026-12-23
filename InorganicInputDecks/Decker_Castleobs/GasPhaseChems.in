@@ -31,6 +31,7 @@
 !! Use the same name here as in the aerosol chemistry input deck to 
 !! assure proper matching between the two
 !! NOTE: Values below are for the Decker et al. (2021) Castleobs plume: CO, NO, NO2, HONO, O3 from their SI Tables S3/S5; BBVOCs = ponderosa pine emission ratios (ponderosa_er.csv) x initial excess CO (1354 ppb), zero background
+!! NOTE: phenol, catechol and cresol initialised from the first transect's plume-centre dX/dCO (UW I- CIMS), as Decker et al. (2021) did for Castle: Phenol 0.661 ppb/ppm, catechol 1.33 ppb/ppm, Phenol, 2-methyl 0.108 ppb/ppm
 !! NOTE: observation-matched variant: every initial excess over background x 0.740 (fit of the archived FIREX-AQ plume-centre CO at k_dil = 0.00046 s-1; Decker dCO0 1830 -> 1354 ppb)
 !! Put CO first to use gasphasechems_scale.pro;Evolve flag;Peroxy Flag;MW;Init Conc;Back Conc;Dep Vel!;;;
 CO		;1	;0;28		;1477.64;124;0.!;;;
@@ -125,7 +126,7 @@ ALD      ;1;0;58.;1.54806;0;0.!
 API      ;1;0;136.;1.90786;0;0.!
 BALD     ;1;0;106.;0.35291;0;0.!
 BEN      ;1;0;78.;3.28818;0;0.!
-CSL      ;1;0;108.;7.85413;0;0.!
+CSL      ;1;0;108.;7.94267;0;0.!
 DCB1     ;1;0;91.;0.;0.;0.!
 DCB2     ;1;0;110.;0.;0.;0.!
 DCB3     ;1;0;84.;0.;0.;0.!
@@ -140,7 +141,7 @@ MCT      ;1;0;124.;0.;0.;0.!
 OLI      ;1;0;68.;3.2344;0;0.!
 OLT      ;1;0;42.;6.4987;0;0.!
 ORA2     ;1;0;60.;0.;0.;0.!
-PHEN     ;1;0;94.;2.87851;0;0.!
+PHEN     ;1;0;94.;0.895188;0;0.!
 ROH      ;1;0;60.;0;0;0.!
 TOL      ;1;0;92.;1.82725;0;0.!
 UALD     ;1;0;84.;0.;0.;0.!

@@ -28,7 +28,7 @@ import build_williamsflats_decks as W                            # noqa: E402
 
 DECKS = os.path.join(HERE, '..', 'InorganicInputDecks')
 PHENOLICS = {'baseline': ['PHEN', 'CSL'], 'CB6r5': ['CRES', 'CAT1'], 'CRACMM2': ['PHEN', 'CSL'], 'CRACMM3': ['PHEN', 'CSL'],
-             'GCHEM': ['PHEN', 'CSL'], 'MCM331': ['PHENOL', 'CRESOL', 'CATECHOL', 'MCATECHOL'], 'MOZT1': ['PHENOL', 'CRESOL'],
+             'GCHEM': ['PHEN', 'CSL'], 'MCM331': ['PHENOL', 'CRESOL', 'CATECHOL', 'MCATECHOL', 'CSL'], 'MOZT1': ['PHENOL', 'CRESOL'],
              'SAPRC07TC': ['CRES'], 'SAPRC07TIC': ['CRES']}
 NITROPHENOLICS = {'CB6r5': ['CRON'], 'GCHEM': ['NPHEN'], 'SAPRC07TC': ['NPHE'], 'SAPRC07TIC': ['NPHE'],
                   'MCM331': ['NPHENOH', 'NCRESOH', 'NCATECHOL', 'MNCATECH', 'DNPHEN']}

@@ -52,7 +52,7 @@ KET,RACM_KET,1.18936,0,MEK,RACM2 KET
 LIM,TERP,5.70967,0,0.5 MTPA + 0.5 LIMO,monoterpenes split 50/50 between MTPA and LIMO
 OLI,RACM_OLI,4.37262,0,PRPE,internal olefins
 OLT,RACM_OLT,8.78567,0,PRPE,terminal olefins
-PHEN,Phenol,3.89149,0,PHEN,explicit
+PHEN,Phenol,1.21022,0,PHEN,explicit
 ROH,RACM_ROH,0,0,ROH,C3+ alcohols
 TOL,TOL,2.47029,0,TOLU,explicit
 XYM,Xylene,4.33122,0,XYLE,explicit

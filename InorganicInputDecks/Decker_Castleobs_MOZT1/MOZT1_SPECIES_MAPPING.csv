@@ -52,7 +52,7 @@ KET,RACM_KET,0.879762,0,MEK,RACM2 KET
 LIM,TERP,4.2234,0,0.5 APIN + 0.5 LIMON,monoterpenes split 50/50 between APIN and LIMON
 OLI,RACM_OLI,3.2344,0,BIGENE,internal olefins
 OLT,RACM_OLT,6.4987,0,C3H6,terminal olefins as propene
-PHEN,Phenol,2.87851,0,PHENOL,explicit
+PHEN,Phenol,0.895188,0,PHENOL,explicit
 ROH,RACM_ROH,0,0,C2H5OH,C3+ alcohols
 TOL,TOL,1.82725,0,TOLUENE,explicit
 XYM,Xylene,3.20377,0,XYLENES,explicit

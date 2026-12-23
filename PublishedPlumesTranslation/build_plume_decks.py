@@ -51,7 +51,7 @@ DECKER = OrderedDict([
                   site='williams_flats')),
     ('Castle', dict(obs='Castle', date='2019-08-22', start='01:01:41', run_min=156, j_factor=0.71, kdil=46.0e-5,
                     init=dict(CO=1954., NO=8.4, NO2=3.6, HONO=3.0, O3=81.3), bg=dict(CO=124., NO=0.0, NO2=0.1, HONO=0.0, O3=90.0),
-                    site='castle')),
+                    site='castle', phenolics_from_obs=True)),
     ('Cow', dict(obs='Cow', date='2019-08-29', start='01:30:59', run_min='sunrise', j_factor=0.66, kdil=7.6e-5,
                  init=dict(CO=2618., NO=16.8, NO2=4.2, HONO=22.5, O3=43.2), bg=dict(CO=70., NO=0.0, NO2=0.06, HONO=0.0, O3=60.7),
                  site='cow')),
@@ -62,6 +62,57 @@ SITES = {'williams_flats': dict(name='Williams Flats Fire, WA', lat=47.94, lon=-
          'cow': dict(name='204 Cow Fire, OR (Malheur NF)', lat=44.26, lon=-118.20, ground_km=1.7)}
 P_STP, T_STP = 1013.0, 273.0
 OBS_SUFFIX = 'obs'   # observation-matched variants: Decker_<CASE>obs[_<MECH>]
+
+# Phenolics measured by the Twin Otter UW I- CIMS (archived as phenol, catechol and cresol sums, ppt) and the
+# ponderosa_er.csv rows they replace when a case is initialised from observations (Decker 2021 Sect. 2.4.3: Castle).
+# Methylcatechol (C7H8O2) and the nitrophenolics are not in the archived file; methylcatechol keeps Decker's ER.
+OBS_PHENOLICS = {'phenol_ppt': 'Phenol', 'catechol_ppt': 'catechol (Decker et al. 2021)', 'cresol_ppt': 'Phenol, 2-methyl'}
+
+# Baseline species that the Williams-derived mapping tables do not list (the Williams Flats deck had none of them),
+# mapped with each family's existing conventions (per mole unless a carbon split is given; see README).
+EXTRA_MAP = {
+    'CB6r5': {'CSL': [(1.0, 'CRES')], 'MVK': [(1.0, 'ISPD')], 'MCR': [(1.0, 'ISPD')],
+              '2-Butenal': [(1.0, 'ALDX'), (2.0, 'PAR')], 'HC8': [(8.0, 'PAR')]},
+    'CRACMM2': {'CSL': [(1.0, 'CSL')], 'MVK': [(1.0, 'MVK')], 'MCR': [(1.0, 'MACR')], '2-Butenal': [(1.0, 'ALD')],
+                'HC8': [(1.0, 'HC10')]},
+    'GCHEM': {'CSL': [(1.0, 'CSL')], 'MVK': [(1.0, 'MVK')], 'MCR': [(1.0, 'MACR')], '2-Butenal': [(1.0, 'RCHO')],
+              'HC8': [(1.0, 'ALK4')]},
+    'MOZT1': {'CSL': [(1.0, 'CRESOL')], 'MVK': [(1.0, 'MVK')], 'MCR': [(1.0, 'MACR')], '2-Butenal': [(1.0, 'CH3CHO')],
+              'HC8': [(1.0, 'BIGALK')]},
+    'SAPRC07TC': {'CSL': [(1.0, 'CRES')], 'MVK': [(1.0, 'MVK')], 'MCR': [(1.0, 'MACR')], '2-Butenal': [(1.0, 'RCHO')],
+                  'HC8': [(1.0, 'ALK5')]},
+    'MCM331': {},
+}
+EXTRA_MAP['CRACMM3'] = EXTRA_MAP['CRACMM2']
+EXTRA_MAP['SAPRC07TIC'] = EXTRA_MAP['SAPRC07TC']
+# MCM331: emitted catechols / cresol go to the explicit MCM species (Decker's phenolic chemistry is MCM-based) instead
+# of the baseline CSL lump the MCM deck otherwise keeps; the rest of CSL (guaiacols, ...) stays in CSL.
+MCM_PHENOLICS = {'catechol (Decker et al. 2021)': 'CATECHOL', 'methylcatechol (Decker et al. 2021)': 'MCATECHOL',
+                 'Phenol, 2-methyl': 'CRESOL'}
+
+
+def case_er(er, cfg, first):
+    """emission-ratio table for one case: Decker's ponderosa ERs, with the measured phenolics replaced by the first
+    transect's plume-centre dX/dCO (ppt/ppb = ppbv/ppmv) when cfg['phenolics_from_obs']"""
+    er = er.copy()
+    if cfg.get('phenolics_from_obs'):
+        dco = first.CO - cfg['bg']['CO']
+        for col, comp in OBS_PHENOLICS.items():
+            k = er.index[er.compound == comp]
+            assert len(k) == 1, comp
+            er.loc[k, 'ER'] = first[col] / dco
+    return er
+
+
+def mcm_phenolics(er, dco):
+    """{MCM species: initial ppb} and the CSL-lump ppb they replace"""
+    out, csl = {}, 0.0
+    for comp, sp in MCM_PHENOLICS.items():
+        r = er[er.compound == comp].iloc[0]
+        assert r.route == 'lump' and r.target == 'CSL', comp
+        out[sp] = r.ER * dco / 1000.0
+        csl += r.ER * r.nC / PER.nm.LUMPS['CSL'] * dco / 1000.0
+    return out, csl
 
 
 def obs_matched(case, cfg, ages):
@@ -190,7 +241,7 @@ def write_main_deck(path, met, start_h, run_min, mix):
     W.wr(path, L)
 
 
-def build_case(case, cfg, obs, er_deck, er_inorg, workdir, notes):
+def build_case(case, cfg, obs, er, er_inorg, workdir, notes):
     name = 'Decker_%s' % case
     dst = os.path.join(DECKS, name)
     if os.path.exists(dst):
@@ -200,6 +251,8 @@ def build_case(case, cfg, obs, er_deck, er_inorg, workdir, notes):
         if os.path.exists(os.path.join(dst, f)):
             os.remove(os.path.join(dst, f))
     met, first = plume_conditions(obs, cfg['obs'])
+    er = case_er(er, cfg, first)
+    er_deck = PER.to_deck_species(er)
     site = SITES[cfg['site']]
     start_h = hours(cfg['start'])
     # photolysis
@@ -235,15 +288,22 @@ def build_case(case, cfg, obs, er_deck, er_inorg, workdir, notes):
     shutil.copy(os.path.join(DECKS, SMOKE_COMPOSITION, 'EnvAerosolModes.in'), os.path.join(dst, 'EnvAerosolModes.in'))
     # main deck
     write_main_deck(os.path.join(dst, 'ASPInputDeck.in'), met, start_h, run_min, -1.0 / cfg['kdil'])
-    info = dict(case=case, deck=name, ic_scale=cfg.get('scale', 1.0), date=cfg['date'], start_utc=cfg['start'], run_min=run_min, T_K=met['T'], P_hPa=met['P'],
+    if cfg.get('phenolics_from_obs'):
+        k = next(i for i, l in enumerate(L) if l.startswith('!! NOTE: Values below are for'))
+        L[k + 1:k + 1] = ['!! NOTE: phenol, catechol and cresol initialised from the first transect\'s plume-centre dX/dCO '
+                          '(UW I- CIMS), as Decker et al. (2021) did for Castle: ' +
+                          ', '.join('%s %.3g ppb/ppm' % (c.split(' (')[0], er[er.compound == c].ER.iloc[0]) for c in OBS_PHENOLICS.values())]
+        W.wr(p, L)
+    info = dict(case=case, deck=name, ic_scale=cfg.get('scale', 1.0), phenolics_from_obs=bool(cfg.get('phenolics_from_obs')),
+                **{'ER_' + c.split(' (')[0].replace(' ', '').replace(',', ''): er[er.compound == c].ER.iloc[0] for c in OBS_PHENOLICS.values()}, date=cfg['date'], start_utc=cfg['start'], run_min=run_min, T_K=met['T'], P_hPa=met['P'],
                 RH=met['RH'], plume_alt_m=met['alt_m'], tuv_zout_km=zout, j_factor=cfg['j_factor'], kdil=cfg['kdil'],
                 T_mix_s=1.0 / cfg['kdil'], Nt=sm['Nt'], Dg_um=sm['Dg'], sigma=sm['sigma'], aerosol_scale=sm['scale'],
                 first_transect_age_s=sm['first_age_s'], CO0=cfg['init']['CO'], dCO0=cfg['init']['CO'] - cfg['bg']['CO'])
-    return dst, met, info
+    return dst, met, info, er
 
 
 # ------------------------------------------------------------------------------------- mechanism decks
-def build_mech(case, mech, base_dir, met, notes):
+def build_mech(case, mech, base_dir, met, notes, er, dco):
     fam = W.FAMILY[mech]
     dst = os.path.join(DECKS, 'Decker_%s_%s' % (case, mech))
     if os.path.exists(dst):
@@ -251,6 +311,24 @@ def build_mech(case, mech, base_dir, met, notes):
     shutil.copytree(os.path.join(DECKS, 'Williams_%s' % mech), dst)
     base = W.base_values(os.path.join(base_dir, 'GasPhaseChems.in'))
     got, mw_of = W.mech_gas(mech, base, met['T'], met['P'])
+    for src, terms in EXTRA_MAP[mech].items():
+        if src in base:
+            for c, sp in terms:
+                v = got.setdefault(sp, [0.0, 0.0])
+                v[0] += c * base[src][1]
+                v[1] += c * base[src][2]
+    if mech == 'MCM331':
+        ph, csl = mcm_phenolics(er, dco)
+        for sp, v in ph.items():
+            got.setdefault(sp, [0.0, 0.0])[0] += v
+        got['CSL'][0] -= csl
+        assert got['CSL'][0] > -1e-9, got['CSL']
+    # every emitted baseline species must reach this mechanism (the mapping tables only list the Williams species)
+    _, mapping = W.read_map(mech)
+    mapped = {src for src, terms in mapping if terms} | set(EXTRA_MAP[mech]) | set(W.KEEP_TEMPLATE)
+    lost = [n for n, (mw, ini, bg) in base.items() if ini - bg > 1e-6 and n not in mapped and W.ivoc_k(n) is None]
+    if lost:
+        raise KeyError('%s: emitted baseline species with no mapping: %s' % (mech, ', '.join(lost)))
     tv = W.template_values(mech)
     need = set(got)
     if fam == 'ae7':      # particle organics of the smoke mode map to AERO7 POA species even when their gas is zero
@@ -325,7 +403,6 @@ def main():
     ap.add_argument('--workdir', default=os.path.join(HERE, 'tuv_work'))
     a = ap.parse_args()
     er = pd.read_csv(os.path.join(HERE, 'ponderosa_er.csv'))
-    er_deck = PER.to_deck_species(er)
     inorg = er[er.route == 'inorganic'].set_index('formula').ER.to_dict()
     obs = pd.read_csv(os.path.join(HERE, 'plume_obs.csv'))
     infos, notes = [], []
@@ -337,14 +414,14 @@ def main():
         if not a.no_obs_variant:
             todo.append((case + OBS_SUFFIX, obs_matched(case, DECKER[case], ages)))
     for case, cfg in todo:
-        dst, met, info = build_case(case, cfg, obs, er_deck, inorg, a.workdir, notes)
+        dst, met, info, er_case = build_case(case, cfg, obs, er, inorg, a.workdir, notes)
         infos.append(info)
         print('%s: written (T %.1f K, P %.0f hPa, RH %.2f, start %s UTC, %d min, k_dil %.2g s-1, J x %.2f, smoke %.3g cm-3 %.3f um %.2f)' % (
             os.path.basename(dst), met['T'], met['P'], met['RH'], cfg['start'], info['run_min'], cfg['kdil'], cfg['j_factor'],
             info['Nt'], info['Dg_um'], info['sigma']))
         if not a.no_mech:
             for m in MECHS:
-                build_mech(case, m, dst, met, notes)
+                build_mech(case, m, dst, met, notes, er_case, cfg['init']['CO'] - cfg['bg']['CO'])
             print('  + %d mechanism decks' % len(MECHS))
     pd.DataFrame(infos).to_csv(os.path.join(HERE, 'case_summary.csv'), index=False, float_format='%.5g')
     for n in sorted(set(notes)):

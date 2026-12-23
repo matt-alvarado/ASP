@@ -42,6 +42,7 @@ With Decker's k_dil the WF1 error is in the shape of the CO decay, not its level
 | `extract_obs.py` -> `plume_obs.csv` | FIREX-AQ plume-centre ("top 5 % CO", Peng et al. 2020) means per transect: met, CO, O3, NOx, HONO, NOy, PAN, phenolics, jNO2, aerosol N/S/V. Reads the DC-8 merge (R4) and Twin Otter (N48) ICARTT files from the NASA ASDC archive (Earthdata login). |
 | `build_plume_decks.py` | Writes all decks; `case_summary.csv` records the values used. Needs `TUV_DIR` (TUV 5.4). |
 | `compare_decker_model.py` | Compares with Decker's own model results that can be computed from concentrations (phenolics remaining, NOx remaining at sunrise, WF2 NOz split at sunset / sunrise); writes `model_vs_decker_model.csv`. |
+| `compare_phenolics.py` | Castle and Cow phenolics (phenol, catechol, cresol from the Twin Otter UW I- CIMS) vs. the runs, as dX/dCO; writes `phenolics_vs_obs.csv`. |
 | `compare_decker.py` | Interpolates each run to the transect ages (transect time - Decker SI Table S2 emission time) and writes `model_vs_obs.csv` and `stats_vs_decker.csv` (Table S7-style mean/median absolute errors next to Decker's, plus dX/dCO biases). |
 
 ## Choices made in the decks
@@ -50,6 +51,10 @@ With Decker's k_dil the WF1 error is in the shape of the CO decay, not its level
   Tables S2, S3, S5 and Sects. 2.3, 2.3.2, exactly as published.
 * **BBVOCs**: ER x initial excess CO (Decker Eq. 1), zero background. NH3, SO2, HCl, CH4, CO2 likewise, on top of the
   template background.
+* **Castle phenolics from observations** (as Decker, Sect. 2.4.3): phenol, catechol and cresol start at the first
+  transect's plume-centre dX/dCO from the archived UW I- CIMS data (phenol 0.66, catechol 1.33, cresol 0.11 ppb/ppm;
+  the ERs give 2.13, 1.2 and 0.16). Methylcatechol is not in the archived file and keeps Decker's ER (0.4). The other
+  cases use ERs (Decker: their first transects were too old).
 * **Dilution**: constant first-order k_dil, applied to every species with the observed background, via a **negative
   mixing parameter** in `ASPInputDeck.in` (T_mix = |value| = 1/k_dil). This needs the common_ASP `asp_v2.2.2` change to
   `DevelopmentDriver.f90`; positive values keep the original T_mix = 2t + b behaviour (checked: the WilliamsFlats deck
@@ -64,7 +69,23 @@ With Decker's k_dil the WF1 error is in the shape of the CO decay, not its level
   ratio. Volume is consistent with CO; number is a lower bound (coagulation before the first transect is not undone).
   Decker used the measured surface area with fixed uptake coefficients; ASP computes uptake on its own size distribution.
 * **Mechanism decks**: mapped from the baseline deck with the same rules as `WilliamsFlatsTranslation/` (lumping,
-  organic-aerosol mapping, photolysis columns rebuilt from the case's table).
+  organic-aerosol mapping, photolysis columns rebuilt from the case's table). The Williams-derived mapping tables only
+  list the species of the Williams Flats deck, so five baseline species emitted here had no mapping and were silently
+  dropped in the lumped mechanisms (CSL - all cresols, catechols, guaiacols -, MVK, MCR, 2-butenal, HC8). They are now
+  mapped in `build_plume_decks.EXTRA_MAP` with each family's existing conventions, and the builder stops if any
+  emitted baseline species has no mapping:
+
+  | baseline | CB6r5 | CRACMM2/3 | GCHEM | MOZT1 | SAPRC07TC/TIC |
+  |---|---|---|---|---|---|
+  | CSL | CRES | CSL | CSL | CRESOL | CRES |
+  | MVK | ISPD | MVK | MVK | MVK | MVK |
+  | MCR | ISPD | MACR | MACR | MACR | MACR |
+  | 2-Butenal | ALDX + 2 PAR | ALD | RCHO | CH3CHO | RCHO |
+  | HC8 | 8 PAR | HC10 | ALK4 | BIGALK | ALK5 |
+
+  MCM331: catechol, methylcatechol and o-cresol go to the explicit MCM CATECHOL, MCATECHOL and CRESOL (the rest of
+  CSL, mostly guaiacols, stays in the baseline CSL lump, which the MCM deck keeps with baseline chemistry).
+  CB6r5 and SAPRC07 drop the gas-phase IVOC8/IVOC9 bins (AERO7 has no C* >= 1e4 species), as in the WilliamsFlats decks.
 
 ## Known issues
 
@@ -96,6 +117,8 @@ python3 extract_obs.py /path/to/firexaq_ict      # DC-8 merge R4 + Twin Otter fi
 python3 build_plume_decks.py
 # run each deck (InorganicInputDecks/<deck> copied to ./InorganicInputDecks, output in ./OutputFiles), then
 python3 compare_decker.py /path/to/runs          # runs/<deck>/OutputFiles/GasOut*.txt
+python3 compare_decker_model.py /path/to/runs
+python3 compare_phenolics.py /path/to/runs
 ```
 
 ## Comparison with Decker's model results (`compare_decker_model.py`)
@@ -104,33 +127,45 @@ Decker's budget results (oxidation fractions by OH / O3 / NO3, nitrocatechol yie
 does not write; these diagnostics use concentrations only (dX/dCO, so dilution cancels). Decker-value decks shown;
 the observation-matched variants differ by a few percent.
 
-Phenolics remaining unoxidised at the end of the run (%):
+Phenolics remaining unoxidised at the end of the run (%; sum of the mechanism's phenolic species, ppb):
 
 | | WF1 | WF2 | Dark | Castle | Cow |
 |---|---|---|---|---|---|
 | F0AM (Decker) | 69 | 48 | 61 | (diluted to background; no value) | 8 |
-| baseline | 90 | 88 | 95 | 82 | 54 |
-| CB6r5 | 79 | 69 | 87 | 45 | 2 |
-| CRACMM2 / 3 | 94 / 93 | 93 / 93 | 97 / 97 | 86 / 86 | 56 / 53 |
-| GCHEM | 39 | 83 | 93 | 0 | 0 |
-| MCM331 | 93 | 87 | 95 | 77 | 38 |
-| MOZT1 | 94 | 90 | 93 | 96 | 92 |
-| SAPRC07TC / TIC | 76 / 76 | 65 / 65 | 86 / 86 | 47 / 46 | 1 / 0 |
+| baseline | 90 | 88 | 95 | 81 | 54 |
+| CB6r5 | 91 | 86 | 94 | 73 | 54 |
+| CRACMM2 / 3 | 93 / 93 | 92 / 93 | 97 / 97 | 89 / 89 | 73 / 73 |
+| GCHEM | 72 | 85 | 93 | 4 | 3 |
+| MCM331 | 84 | 81 | 90 | 68 | 53 |
+| MOZT1 | 94 | 90 | 93 | 94 | 90 |
+| SAPRC07TC / TIC | 86 / 86 | 80 / 80 | 92 / 92 | 70 / 69 | 43 / 42 |
 
 WF2 NOz split (% of NOz; PNs include PNA):
 
 | | sunset PNs | sunrise PNs | sunrise HNO3 | sunrise nitrophenolics |
 |---|---|---|---|---|
 | F0AM (Decker) | 71 +- 6 | 17 +- 2 | 31 +- 1 | 29 +- 1 |
-| ASP, 9 mechanisms | 44-81 (68-81 without MOZT1) | 25-74 | 13-74 | 0-16 (explicit only in CB6r5, GCHEM, MCM331, SAPRC07) |
+| ASP, 9 mechanisms | 45-80 (66-80 without MOZT1) | 25-69 | 15-72 | MCM331 15, CB6r5 14, SAPRC07 25, GCHEM 0 (others: not explicit) |
 
-NOx + HONO remaining at sunrise: Decker 13-57 % across the overnight runs; ASP WF2 50-77 %, Dark 53-89 %, Cow 37-69 %.
+NOx + HONO remaining at sunrise: Decker 13-57 % across the overnight runs; ASP WF2 50-75 %, Dark 53-89 %, Cow 27-68 %.
 
-Reading: the daytime NOz (PAN-dominated at sunset) agrees, but overnight the ASP mechanisms oxidise phenolics much
-less than Decker's MCM + expanded phenolic chemistry, so less NO2 goes to nitrophenolics and NO3 products, PANs
-stay the main NOz reservoir and more NOx remains at sunrise. Even ASP's MCM331 deck (without Decker's phenolic
-additions, and with catechols lumped into cresol in the baseline emissions) keeps 87 % of WF2 phenolics. CB6r5 and
-SAPRC07 come closest for phenolics at Cow; GCHEM removes phenolics fastest but its NPHEN stays ~0.
+Reading: the daytime NOz (PAN-dominated at sunset) agrees, but overnight the ASP mechanisms oxidise phenolics less
+than Decker's MCM + expanded phenolic chemistry, so less NO2 goes to nitrophenolics and NO3 products, PANs stay the
+main NOz reservoir and more NOx remains at sunrise. MCM331 (explicit catechols, without Decker's phenolic updates) and
+SAPRC07 come closest; MOZT1 and CRACMM oxidise least. GCHEM removes phenolics fastest but its NPHEN stays ~0.
+
+## Phenolics vs. observations (`compare_phenolics.py`)
+
+Archived UW I- CIMS plume-centre dX/dCO (ppb/ppm). Methylcatechol and nitrophenolics, which Decker also compared, are
+not in the archived files (the Twin Otter GCxGC-TOFMS file has none of these species either).
+
+* **Castle** (initialised from transect 1; ages 170-1660 s): observed phenol 0.66 -> 0.87, catechol 1.33 -> 1.23,
+  cresol 0.11 -> 0.08; the measured sum stays at 2.1-2.4 (no detectable loss in 25 min, 30 % calibration uncertainty).
+  Modelled phenol stays at 0.63-0.66 in all mechanisms; the mechanisms' phenolic totals lose 3-10 %; MCM331 catechol
+  falls 1.29 -> 1.01 (-22 %, observed -8 %).
+* **Cow** (ages 6900-8600 s, ERs): modelled phenol 1.8-2.0 vs. observed 0.58-0.64 (factor ~3, as Decker found);
+  MCM331 catechol 0.52-0.62 vs. observed 0.59-0.76 (agrees, as Decker found); MCM331 cresol 0.13 vs. 0.03-0.04
+  (Decker: factor 10 high with their cresol ER).
 
 The N budget closes to within 0-16 % of NOz (residual = particle nitrate + ungrouped N species). ASP's PN group
 excludes HO2NO2/PNA, so the script adds it back (Decker counts PANs + PNA). Earlier MCM331 `NitrateGroups.in` files

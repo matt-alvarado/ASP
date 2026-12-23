@@ -52,7 +52,7 @@ KET,RACM_KET,1.18936,0,KET + 3 PAR,4,4.0,assump,RACM2 KET (MEK and larger) as ME
 LIM,TERP,5.70967,0,TERP,10,10.0,direct,limonene and other monoterpenes; CB6 TERP = all monoterpenes
 OLI,RACM_OLI,4.37262,0,IOLE,4,4.0,assump,RACM2 OLI (internal olefins) as 2-butene
 OLT,RACM_OLT,8.78567,0,OLE + PAR,3,3.0,assump,RACM2 OLT (terminal olefins) as propene
-PHEN,Phenol,3.89149,0,CRES,6,7.0,assump,"phenol -> CRES (cresol and higher phenols); per-mole, carbon not conserved"
+PHEN,Phenol,1.21022,0,CRES,6,7.0,assump,"phenol -> CRES (cresol and higher phenols); per-mole, carbon not conserved"
 ROH,RACM_ROH,0,0,3 PAR,3,3.0,assump,RACM2 ROH (C3+ alcohols) as propanol
 TOL,TOL,2.47029,0,TOL,7,7.0,direct,
 XYM,Xylene,4.33122,0,XYLMN,8,8.0,direct,xylene isomers
