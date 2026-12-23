@@ -132,8 +132,8 @@ stay the main NOz reservoir and more NOx remains at sunrise. Even ASP's MCM331 d
 additions, and with catechols lumped into cresol in the baseline emissions) keeps 87 % of WF2 phenolics. CB6r5 and
 SAPRC07 come closest for phenolics at Cow; GCHEM removes phenolics fastest but its NPHEN stays ~0.
 
-The N budget closes to within 0-16 % of NOz (residual = particle nitrate + ungrouped N species). Two corrections
-are applied in the script: ASP's PN group excludes HO2NO2/PNA (added back, as Decker counts PANs + PNA), and the
-MCM331 `NitrateGroups.in` wrongly lists **HCN** as an alkyl nitrate (subtracted). The HCN entry makes `dTotANs/dCO`
-in `EnhanceRatios.txt` wrong for every MCM331 deck (including `Williams_MCM331`); it should be fixed in
-`make_nitrate_groups.py`.
+The N budget closes to within 0-16 % of NOz (residual = particle nitrate + ungrouped N species). ASP's PN group
+excludes HO2NO2/PNA, so the script adds it back (Decker counts PANs + PNA). Earlier MCM331 `NitrateGroups.in` files
+listed **HCN** as an alkyl nitrate; `make_nitrate_groups.py` now drops the nitriles HCN and CH3CN in every mechanism
+and all 15 MCM331 decks were regenerated (only the `dTotANs/dCO` output changes; concentrations are byte-identical,
+checked on Decker_WF2_MCM331). The script still subtracts nitriles if an older deck lists them.

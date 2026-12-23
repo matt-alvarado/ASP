@@ -37,7 +37,8 @@ reviewed by hand against the mechanisms):
    In the lumped mechanisms this rule also catches nitrates, so their nitro
    species are excluded by name in CORRECTIONS instead.
 6. Species with no reactions at all (emitted tracers) are included only if
-   listed in CORRECTIONS (methyl nitrate, CH3NO3, in every mechanism).
+   listed in CORRECTIONS (methyl nitrate, CH3NO3, in every mechanism); the
+   nitriles HCN and CH3CN are removed in every mechanism.
 
 Usage: python3 make_nitrate_groups.py [deck_dir ...]
        (default: every deck directory next to this script with a
@@ -67,7 +68,7 @@ CORRECTIONS = {
                                         # (photolyse/oxidise to nitrates without
                                         # releasing NO2); one hand-written NO3
                                         # reaction makes C42AOH look like an RO
-        drop_an=['HCN']),               # nitrile
+        ),
     'CB6r5': dict(drop_an=['CRON']),    # nitrocresol (nitro compound)
     'SAPRC07TC': dict(drop_an=['NPHE']),   # nitrophenols
     'SAPRC07TIC': dict(drop_an=['NPHE']),
@@ -80,6 +81,9 @@ CORRECTIONS = {
     'MCM331': dict(),
 }
 ALWAYS_ADD_AN = ['CH3NO3']       # methyl nitrate, also as an unreactive tracer
+ALWAYS_DROP_AN = ['HCN', 'CH3CN']  # nitriles: N-containing, closed-shell and
+                                   # reactive, so step 4 would take them as AN in
+                                   # any mechanism that carries them (baseline, MCM)
 MECHANISMS = ('CB6r5', 'SAPRC07TC', 'SAPRC07TIC', 'CRACMM2', 'CRACMM3',
               'MOZT1', 'GCHEM', 'MCM331')
 
@@ -255,7 +259,7 @@ def groups(deck):
     nameset = set(names)
     pn = set(PN) | (set(corr.get('add_pn', [])) & nameset)
     an = (set(AN) | (set(corr.get('add_an', []) + ALWAYS_ADD_AN) & nameset)) \
-        - set(corr.get('drop_an', [])) - pn
+        - set(corr.get('drop_an', []) + ALWAYS_DROP_AN) - pn
     order = {n: i for i, n in enumerate(names)}
     return mech, sorted(pn, key=order.get), sorted(an, key=order.get)
 
