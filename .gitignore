@@ -3,3 +3,5 @@ asp_v*
 unifac.err
 
 __pycache__/
+build/ModuleFiles/*.mod
+build/ObjectFiles/*.o
