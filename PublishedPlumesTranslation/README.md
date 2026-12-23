@@ -15,7 +15,24 @@ expanded phenolic chemistry) runs for four FIREX-AQ 2019 plumes and one photolys
 | Castle | Castle, AZ / NOAA Twin Otter     | 2019-08-22 01:01:41        | 156 min | 46e-5      | 0.71  |
 | Cow    | 204 Cow, OR / NOAA Twin Otter    | 2019-08-29 01:30:59        | to sunrise (720 min) | 7.6e-5 | 0.66 |
 
-Decks: `InorganicInputDecks/Decker_<CASE>/` (baseline) and `InorganicInputDecks/Decker_<CASE>_<MECH>/`.
+Decks: `InorganicInputDecks/Decker_<CASE>/` (baseline) and `InorganicInputDecks/Decker_<CASE>_<MECH>/`, with Decker's
+published initial conditions; and the **observation-matched variants** `Decker_<CASE>obs/` and `Decker_<CASE>obs_<MECH>/`.
+
+### Observation-matched variants
+
+Same as the Decker decks (same k_dil, backgrounds, photolysis, met), except that the initial excess over background of
+every species (CO, NO, NO2, HONO, the O3 deficit, all BBVOCs and inorganic emissions, smoke particle number) is
+multiplied by one factor f per case. f makes bg + f dCO0 exp(-k_dil age) the least-squares fit (in log space) to the
+archived plume-centre CO of all the case's transects at Decker's ages:
+
+| Case | Decker dCO0 (ppb) | fitted dCO0 (ppb) | f |
+|------|------|------|------|
+| WF1  | 8170 | 7956 | 0.974 |
+| WF2, Dark | 8249 | 6225 | 0.755 |
+| Castle | 1830 | 1354 | 0.740 |
+| Cow  | 2548 | 2107 | 0.827 |
+
+With Decker's k_dil the WF1 error is in the shape of the CO decay, not its level, so f is close to 1 there.
 
 ## Files
 
@@ -56,6 +73,12 @@ Decks: `InorganicInputDecks/Decker_<CASE>/` (baseline) and `InorganicInputDecks/
   within 1 %). Decker's Table S7 reports CO errors of only 3-13 %, so their observations or ages are not reproduced by
   `extract_obs.py`. The absolute errors in `stats_vs_decker.csv` are therefore not directly comparable with Table S7;
   the dX/dCO comparisons are less sensitive to this.
+* **Results summary (all 90 runs, `stats_vs_decker.csv`)**: the observation-matched variants cut the CO error to
+  8-13 % (Decker: 3-13 %) and the NO2, HONO errors at Castle, WF2 and Cow roughly in half; NO2/CO, HONO/CO and O3/CO
+  biases barely change, as expected. In every case and mechanism the plume-centre O3 deficit (observed dO3/dCO about
+  -0.009 to -0.014) is under-predicted; CRACMM2/3, GCHEM and MOZT1 come closest, CB6r5, SAPRC07TC/TIC, MCM331 and the
+  baseline are furthest (dO3/dCO bias up to +0.011 at Cow). Percent HONO errors at WF1 are dominated by the last
+  transects, where observed HONO is near zero.
 * Decker constrained the model to a subset of transects (bold in SI Table S2; bolding lost in the text extraction). All
   transects are compared here.
 * MOZART-T1 (2017 WRF-Chem T1) has no HONO chemistry: HONO is a passive species in the MOZT1 decks, so the large

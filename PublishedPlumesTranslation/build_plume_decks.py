@@ -61,6 +61,23 @@ SITES = {'williams_flats': dict(name='Williams Flats Fire, WA', lat=47.94, lon=-
          'castle': dict(name='Castle Fire, AZ (Kaibab Plateau)', lat=36.53, lon=-112.23, ground_km=2.5),
          'cow': dict(name='204 Cow Fire, OR (Malheur NF)', lat=44.26, lon=-118.20, ground_km=1.7)}
 P_STP, T_STP = 1013.0, 273.0
+OBS_SUFFIX = 'obs'   # observation-matched variants: Decker_<CASE>obs[_<MECH>]
+
+
+def obs_matched(case, cfg, ages):
+    """Observation-matched variant of a Decker case: same k_dil, but the initial excess (over Decker's background) of
+    every species scaled by f so that bg + f*dCO0*exp(-k_dil*age) is the least-squares fit (in log space) to the archived
+    plume-centre CO of all the case's transects at Decker's ages (transect time - SI Table S2 emission time)."""
+    t = ages[ages.case == cfg['obs']]
+    bg, k = cfg['bg']['CO'], cfg['kdil']
+    A = float(np.exp(np.mean(np.log(t.CO - bg) + k * t.age_decker_s)))
+    f = A / (cfg['init']['CO'] - bg)
+    new = dict(cfg)
+    new['init'] = {n: cfg['bg'][n] + f * (v - cfg['bg'][n]) for n, v in cfg['init'].items()}
+    new['scale'] = f
+    new['note'] = ('observation-matched variant: every initial excess over background x %.3f (fit of the archived FIREX-AQ '
+                   'plume-centre CO at k_dil = %.3g s-1; Decker dCO0 %.0f -> %.0f ppb)' % (f, k, cfg['init']['CO'] - bg, A))
+    return new
 
 
 def hours(hms):
@@ -206,6 +223,9 @@ def build_case(case, cfg, obs, er_deck, er_inorg, workdir, notes):
             L[i] = ('!! NOTE: Values below are for the Decker et al. (2021) %s plume: CO, NO, NO2, HONO, O3 from their SI Tables S3/S5; '
                     'BBVOCs = ponderosa pine emission ratios (ponderosa_er.csv) x initial excess CO (%.0f ppb), zero background' % (
                         case, cfg['init']['CO'] - cfg['bg']['CO']))
+    if cfg.get('note'):
+        k = next(i for i, l in enumerate(L) if l.startswith('!! NOTE: Values below are for'))
+        L[k + 1:k + 1] = ['!! NOTE: ' + cfg['note']]
     W.wr(p, L)
     # aerosol: FIREX-AQ smoke composition, size distribution from the first transect
     sm = smoke_mode(first, met, cfg['init']['CO'] - cfg['bg']['CO'], cfg['bg']['CO'])
@@ -215,7 +235,7 @@ def build_case(case, cfg, obs, er_deck, er_inorg, workdir, notes):
     shutil.copy(os.path.join(DECKS, SMOKE_COMPOSITION, 'EnvAerosolModes.in'), os.path.join(dst, 'EnvAerosolModes.in'))
     # main deck
     write_main_deck(os.path.join(dst, 'ASPInputDeck.in'), met, start_h, run_min, -1.0 / cfg['kdil'])
-    info = dict(case=case, deck=name, date=cfg['date'], start_utc=cfg['start'], run_min=run_min, T_K=met['T'], P_hPa=met['P'],
+    info = dict(case=case, deck=name, ic_scale=cfg.get('scale', 1.0), date=cfg['date'], start_utc=cfg['start'], run_min=run_min, T_K=met['T'], P_hPa=met['P'],
                 RH=met['RH'], plume_alt_m=met['alt_m'], tuv_zout_km=zout, j_factor=cfg['j_factor'], kdil=cfg['kdil'],
                 T_mix_s=1.0 / cfg['kdil'], Nt=sm['Nt'], Dg_um=sm['Dg'], sigma=sm['sigma'], aerosol_scale=sm['scale'],
                 first_transect_age_s=sm['first_age_s'], CO0=cfg['init']['CO'], dCO0=cfg['init']['CO'] - cfg['bg']['CO'])
@@ -299,7 +319,8 @@ def build_mech(case, mech, base_dir, met, notes):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--cases', nargs='+', default=list(DECKER))
+    ap.add_argument('--cases', nargs='+', default=list(DECKER), help='Decker cases (each also gets its <CASE>obs variant)')
+    ap.add_argument('--no-obs-variant', action='store_true', help="skip the observation-matched '<CASE>obs' variants")
     ap.add_argument('--no-mech', action='store_true', help='baseline decks only')
     ap.add_argument('--workdir', default=os.path.join(HERE, 'tuv_work'))
     a = ap.parse_args()
@@ -308,8 +329,14 @@ def main():
     inorg = er[er.route == 'inorganic'].set_index('formula').ER.to_dict()
     obs = pd.read_csv(os.path.join(HERE, 'plume_obs.csv'))
     infos, notes = [], []
+    import compare_decker as C          # transect ages (Decker SI Table S2)
+    ages = C.obs_ages()
+    todo = []
     for case in a.cases:
-        cfg = DECKER[case]
+        todo.append((case, DECKER[case]))
+        if not a.no_obs_variant:
+            todo.append((case + OBS_SUFFIX, obs_matched(case, DECKER[case], ages)))
+    for case, cfg in todo:
         dst, met, info = build_case(case, cfg, obs, er_deck, inorg, a.workdir, notes)
         infos.append(info)
         print('%s: written (T %.1f K, P %.0f hPa, RH %.2f, start %s UTC, %d min, k_dil %.2g s-1, J x %.2f, smoke %.3g cm-3 %.3f um %.2f)' % (

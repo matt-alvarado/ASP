@@ -1,0 +1,66 @@
+paper_species,mapping_key,initial_ppb,background_ppb,CB6r5_representation,carbon_in_compound,carbon_in_CB6r5,basis,note
+CO,CO,2176.71,70,CO,,1.0,direct,
+CO2,CO2,417839,390000,CO2,,1.0,direct,inert tracer (not in CB6r5)
+NO,NO,13.8904,0,NO,,,direct,
+NO2,NO2,3.48299,0.06,NO2,,,direct,
+O3,O3,46.2309,60.7,O3,,,direct,
+H2O2,H2O2,0.755,0.755,H2O2,,,direct,
+HONO,HONO,18.6032,0,HONO,,,direct,
+SO2,SO2,13.1653,0.12,SO2,,,direct,
+HNO3,HNO3,0.41,0.41,HNO3,,,direct,
+HCl,HCl,0.799032,0,HCl,,,direct,
+NH3,NH3,45.7467,0.001,NH3,,,direct,
+H2,H2,0,0,H2,,,direct,
+CH4,CH4,2059.29,1900,CH4,,1.0,direct,
+HCHO,HCHO,60.2028,0,FORM,1,1.0,direct,
+MEOH,MEOH,47.2543,0,MEOH,1,1.0,direct,
+Formic_Acid,FACD,9.30453,0,FACD,1,1.0,direct,
+HCN,HCN,11.3018,0,HCN,,1.0,direct,inert tracer (not in CB6r5)
+ETHE,ETH,56.2124,0,ETH,2,2.0,direct,
+Ethane,ETHA,16.2808,0,ETHA,2,2.0,direct,
+Acetaldehyde,ALD2,26.5068,0,ALD2,2,2.0,direct,
+ETOH,ETOH,0.664883,0,ETOH,2,2.0,direct,
+Acetic_Acid,AACD,38.9044,0,AACD,2,2.0,direct,
+GLY,GLY,4.18618,0,GLY,2,2.0,direct,
+Acetylene,ETHY,18.8015,0,ETHY,2,2.0,direct,
+Propene,Propene,14.5113,0,OLE + PAR,3,3.0,doc,propene = OLE + PAR
+Propane,PRPA,3.44164,0,PRPA,3,3.0,direct,
+ACR,Acrolein,7.88848,0,0.75 ISPD,3,3.0,assump,"CMAQ BUTADIENE13/ACROLEIN are no-feedback toxics tracers, so acrolein is represented by ISPD (the CB6 unsaturated carbonyl lump, whose photolysis already uses acrolein cross sections), scaled to conserve carbon (3/4)"
+Propanal,Propanal,0.126255,0,ALDX + PAR,3,3.0,doc,propionaldehyde = ALDX + PAR
+Acetone,Acetone,3.83874,0,ACET,3,3.0,direct,
+NPROPOL,nPropanol,0,0,3 PAR,3,3.0,assump,C3+ alcohols other than methanol/ethanol: one PAR per carbon
+MGLY,MGLY,3.93331,0,MGLY,3,3.0,direct,
+Butadiene,Butadiene,2.74856,0,2 OLE,4,4.0,assump,two terminal C=C bonds -> 2 OLE (CB treats each double bond separately; 4 C conserved)
+1-Butene,1-Butene,3.30083,0,OLE + 2 PAR,4,4.0,rule,
+cis-2-Butene,2-Butene,0.577647,0,IOLE,4,4.0,doc,cis/trans-2-butene = IOLE
+trans-2-Butene,2-Butene,0.813783,0,IOLE,4,4.0,doc,cis/trans-2-butene = IOLE
+i-Butene,iButene,1.53616,0,OLE + 2 PAR,4,4.0,rule,isobutene: terminal olefin + 2 PAR (branching ignored)
+n-Butane,Butane,1.08481,0,4 PAR,4,4.0,doc,butane = 4 PAR (n- and iso-)
+i-Butane,Butane,0.349347,0,4 PAR,4,4.0,doc,butane = 4 PAR (n- and iso-)
+Butanal,Butanal,0.302155,0,ALDX + 2 PAR,4,4.0,rule,
+MEK,MEK,1.21651,0,KET + 3 PAR,4,4.0,doc,butanone = KET + 3 PAR
+NBUTOL,nButanol,0.288223,0,4 PAR,4,4.0,assump,C3+ alcohols: one PAR per carbon
+ISOP,ISOP,3.18492,0,ISOP,5,5.0,direct,
+FURAN,Furan,20.0466,0,2 OLE,4,4.0,rule,"furan ring = 2 C=C -> 2 OLE (cf. 2-butylfuran = 2 OLE + 4 PAR, pyrrole = 2 OLE in the Ramboll memo)"
+ALD,RACM_ALD,2.40929,0,ALDX + 3 PAR,5,5.0,assump,"Williams ""ALD"" (acetaldehyde is listed separately, so C3+): same as C3-C7 aldehydes"
+API,APIN,2.96926,0,APIN,10,10.0,direct,alpha-pinene (CMAQ explicit species)
+BALD,Benzaldehyde,0.549244,0,TOL,7,7.0,assump,aromatic ring + one carbon: TOL (7 C); no explicit mapping found
+BEN,Benzene,5.11749,0,BENZENE,6,6.0,direct,
+DIEN,Butadiene,21.2167,0,2 OLE,4,4.0,assump,two terminal C=C bonds -> 2 OLE (CB treats each double bond separately; 4 C conserved)
+HC5,RACM_HC5,1.64398,0,5 PAR,5,5.0,assump,RACM2 HC5 (pentanes/hexanes) as 5 PAR
+KET,RACM_KET,1.3692,0,KET + 3 PAR,4,4.0,assump,RACM2 KET (MEK and larger) as MEK
+LIM,TERP,6.57301,0,TERP,10,10.0,direct,limonene and other monoterpenes; CB6 TERP = all monoterpenes
+OLI,RACM_OLI,5.03379,0,IOLE,4,4.0,assump,RACM2 OLI (internal olefins) as 2-butene
+OLT,RACM_OLT,10.1141,0,OLE + PAR,3,3.0,assump,RACM2 OLT (terminal olefins) as propene
+PHEN,Phenol,4.47991,0,CRES,6,7.0,assump,"phenol -> CRES (cresol and higher phenols); per-mole, carbon not conserved"
+ROH,RACM_ROH,0,0,3 PAR,3,3.0,assump,RACM2 ROH (C3+ alcohols) as propanol
+TOL,TOL,2.84381,0,TOL,7,7.0,direct,
+XYM,Xylene,4.98612,0,XYLMN,8,8.0,direct,xylene isomers
+XYP,Xylene,0,0,XYLMN,8,8.0,direct,xylene isomers
+XYO,Xylene,0.366207,0,XYLMN,8,8.0,direct,xylene isomers
+HOCH2CHO,GLYD,8.66207,0,GLYD,2,2.0,direct,"hydroxyacetaldehyde / glycolaldehyde (OHCH2CHO, HOCH2CHO)"
+ACETOL,Hydroxyacetone,5.19929,0,KET + 2 PAR,3,3.0,assump,"CH3C(O)CH2OH (ACETOL, C3H6O2): ketone group + 2 PAR; no explicit mapping found"
+BIACET,Biacetyl,1.47977,0,1.5 MGLY,4,4.5,doc,"2,3-butanedione = 1.5 MGLY (CB6 documentation)"
+PAN,PAN,0.03,0.03,PAN,,2.0,direct,
+PPN,PPN,0.003,0.003,PANX,3,3.0,direct,peroxypropionyl nitrate -> PANX (higher PANs)
+CH3NO3,CH3NO3,0.00553988,0,NTR1,1,1.0,direct,methyl nitrate -> NTR1 (monofunctional organic nitrates)

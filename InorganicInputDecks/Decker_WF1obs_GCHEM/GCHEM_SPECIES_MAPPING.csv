@@ -1,0 +1,66 @@
+paper_species,mapping_key,initial_ppb,background_ppb,GEOS-Chem_representation,basis_note
+CO,CO,8045.1,89,CO,direct
+CO2,CO2,495136,390000,CO2,direct
+NO,NO,27.2669,0,NO,direct
+NO2,NO2,6.81673,0,NO2,direct
+O3,O3,55.0088,96.25,O3,direct
+H2O2,H2O2,0.755,0.755,H2O2,direct
+HONO,HONO,7.79055,0,HONO,direct
+SO2,SO2,49.3865,0.12,SO2,direct
+HNO3,HNO3,0.41,0.41,HNO3,direct
+HCl,HCl,3.01759,0,HCl,direct
+NH3,NH3,172.762,0.001,NH3,direct
+H2,H2,0,0,H2,direct
+CH4,CH4,2501.55,1900,CH4,direct
+HCHO,HCHO,227.359,0,CH2O,explicit
+MEOH,MEOH,178.459,0,MOH,explicit
+Formic_Acid,FACD,35.1391,0,HCOOH,explicit
+HCN,HCN,42.6819,0,HCN,direct
+ETHE,ETH,212.289,0,C2H4,explicit
+Ethane,ETHA,61.4852,0,C2H6,explicit
+Acetaldehyde,ALD2,100.104,0,ALD2,explicit
+ETOH,ETOH,2.51097,0,EOH,explicit
+Acetic_Acid,AACD,146.925,0,ACTA,explicit
+GLY,GLY,15.8093,0,GLYX,explicit
+Acetylene,ETHY,71.0048,0,C2H2,explicit
+Propene,Propene,54.8027,0,PRPE,explicit (>=C3 alkenes)
+Propane,PRPA,12.9976,0,C3H8,explicit
+ACR,Acrolein,29.7913,0,ACR,explicit
+Propanal,Propanal,0.476809,0,RCHO,GEOS-Chem RCHO = C3 aldehyde
+Acetone,Acetone,14.4972,0,ACET,explicit
+NPROPOL,nPropanol,0,0,ROH,GEOS-Chem ROH = C3 alcohol
+MGLY,MGLY,14.8544,0,MGLY,explicit
+Butadiene,Butadiene,10.3801,0,C4H6,explicit
+1-Butene,1-Butene,12.4658,0,PRPE,>=C3 alkenes
+cis-2-Butene,2-Butene,2.18151,0,PRPE,>=C3 alkenes
+trans-2-Butene,2-Butene,3.0733,0,PRPE,>=C3 alkenes
+i-Butene,iButene,5.8014,0,PRPE,>=C3 alkenes
+n-Butane,Butane,4.09685,0,ALK4,GEOS-Chem ALK4 = >=C4 alkanes
+i-Butane,Butane,1.31933,0,ALK4,GEOS-Chem ALK4 = >=C4 alkanes
+Butanal,Butanal,1.1411,0,RCHO,higher aldehyde
+MEK,MEK,4.59423,0,MEK,explicit
+NBUTOL,nButanol,1.08849,0,ROH,C3+ alcohols
+ISOP,ISOP,12.028,0,ISOP,explicit
+FURAN,Furan,75.707,0,FURA,explicit
+ALD,RACM_ALD,9.09881,0,RCHO,higher aldehydes
+API,APIN,11.2136,0,MTPA,alpha-pinene and other cyclic monoterpenes
+BALD,Benzaldehyde,2.07425,0,BALD,explicit
+BEN,Benzene,19.3265,0,BENZ,explicit
+DIEN,Butadiene,80.1261,0,C4H6,explicit
+HC5,RACM_HC5,6.2086,0,ALK4,RACM2 HC5
+KET,RACM_KET,5.17086,0,MEK,RACM2 KET
+LIM,TERP,24.8233,0,0.5 MTPA + 0.5 LIMO,monoterpenes split 50/50 between MTPA and LIMO
+OLI,RACM_OLI,19.0104,0,PRPE,internal olefins
+OLT,RACM_OLT,38.1965,0,PRPE,terminal olefins
+PHEN,Phenol,16.9186,0,PHEN,explicit
+ROH,RACM_ROH,0,0,ROH,C3+ alcohols
+TOL,TOL,10.7398,0,TOLU,explicit
+XYM,Xylene,18.8304,0,XYLE,explicit
+XYP,Xylene,0,0,XYLE,explicit
+XYO,Xylene,1.383,0,XYLE,explicit
+HOCH2CHO,GLYD,32.7128,0,GLYC,explicit (glycolaldehyde)
+ACETOL,Hydroxyacetone,19.6354,0,HAC,explicit
+BIACET,Biacetyl,5.58843,0,1.33 MGLY,biacetyl: 1.33 MGLY (kOH-weighted)
+PAN,PAN,0.03,0.03,PAN,direct
+PPN,PPN,0.003,0.003,PPN,explicit
+CH3NO3,CH3NO3,0.0209217,0,MENO3,methyl nitrate (ASP placeholder species CH3NO3 stays empty)

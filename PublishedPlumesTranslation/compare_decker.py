@@ -25,9 +25,12 @@ EMIT = {'WF1': ['23:01:04', '22:46:13', '22:43:11', '22:33:25', '22:13:04', '21:
         'Castle': ['+01:01:41', '+00:59:58', '+00:59:55', '+00:52:11'],
         'Cow': ['+01:30:59', '+01:27:45', '+01:30:34']}
 sys.path.insert(0, HERE)
-from build_plume_decks import DECKER  # noqa: E402
+from build_plume_decks import DECKER, OBS_SUFFIX  # noqa: E402
 BG = {c: v['bg'] for c, v in DECKER.items()}
+BG.update({c + OBS_SUFFIX: v for c, v in list(BG.items())})
 OBS_CASE = {'WF1': 'WF1', 'WF2': 'WF2', 'Dark': 'WF2', 'Castle': 'Castle', 'Cow': 'Cow'}
+OBS_CASE.update({c + OBS_SUFFIX: v for c, v in list(OBS_CASE.items())})
+CASES = [c + v for v in ('', OBS_SUFFIX) for c in ('WF1', 'WF2', 'Dark', 'Castle', 'Cow')]
 # Decker et al. (2021) SI Table S7: F0AM model vs observations, (avg ppbv, median ppbv, avg %, median %)
 S7 = {'Castle': {'CO': (80.5, 69.9, 6.8, 6.5), 'NO2': (0.5, 0.4, 15.8, 6.8), 'NO': (0.3, 0.2, 54.9, 47.6), 'O3': (1.6, 1.7, 2.0, 2.1),
                  'HONO': (0.3, 0.4, 21.6, 21.8)},
@@ -96,7 +99,7 @@ def main():
     a = ap.parse_args()
     obs = obs_ages()
     rows = []
-    for case in ['WF1', 'WF2', 'Dark', 'Castle', 'Cow']:
+    for case in CASES:
         o = obs[obs.case == OBS_CASE[case]]
         for mech in MECHS:
             deck = 'Decker_%s' % case + ('' if mech == 'baseline' else '_' + mech)
@@ -126,7 +129,7 @@ def main():
             d = (g['model_' + sp] - g['obs_' + sp]).abs()
             pc = 100 * d / g['obs_' + sp].abs()
             ok = d.notna()
-            ref = S7.get(OBS_CASE[case] if case != 'Dark' else None, {}).get(sp, (np.nan,) * 4)
+            ref = S7.get(OBS_CASE[case] if not case.startswith('Dark') else None, {}).get(sp, (np.nan,) * 4)
             st.append(dict(case=case, mech=mech, species=sp, n=int(ok.sum()), avg_ppb=d[ok].mean(), med_ppb=d[ok].median(),
                            avg_pct=pc[ok].mean(), med_pct=pc[ok].median(), mean_bias_ppb=(g['model_' + sp] - g['obs_' + sp])[ok].mean(),
                            decker_avg_ppb=ref[0], decker_med_ppb=ref[1], decker_avg_pct=ref[2], decker_med_pct=ref[3]))

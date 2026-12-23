@@ -1,0 +1,66 @@
+paper_species,mapping_key,initial_ppb,background_ppb,SAPRC07TIC_representation,basis_note
+CO,CO,8045.1,89,CO,direct
+CO2,CO2,495136,390000,CO2,direct
+NO,NO,27.2669,0,NO,direct
+NO2,NO2,6.81673,0,NO2,direct
+O3,O3,55.0088,96.25,O3,direct
+H2O2,H2O2,0.755,0.755,H2O2,direct
+HONO,HONO,7.79055,0,HONO,direct
+SO2,SO2,49.3865,0.12,SO2,direct
+HNO3,HNO3,0.41,0.41,HNO3,direct
+HCl,HCl,3.01759,0,HCl,direct
+NH3,NH3,172.762,0.001,NH3,direct
+H2,H2,0,0,H2,direct
+CH4,CH4,2501.55,1900,CH4,direct
+HCHO,HCHO,227.359,0,HCHO,explicit
+MEOH,MEOH,178.459,0,MEOH,explicit
+Formic_Acid,FACD,35.1391,0,HCOOH,explicit
+HCN,HCN,42.6819,0,HCN,direct
+ETHE,ETH,212.289,0,ETHENE,explicit
+Ethane,ETHA,61.4852,0,ALK1,kOH 2.4e-13 cm3/molec/s = 3.6e2 ppm-1 min-1 (ALK1: 2-5e2)
+Acetaldehyde,ALD2,100.104,0,CCHO,explicit
+ETOH,ETOH,2.51097,0,ETOH,explicit
+Acetic_Acid,AACD,146.925,0,CCOOH,explicit
+GLY,GLY,15.8093,0,GLY,explicit
+Acetylene,ETHY,71.0048,0,ACETYLENE,explicit
+Propene,Propene,54.8027,0,PROPENE,explicit
+Propane,PRPA,12.9976,0,ALK2,kOH 1.1e-12 (1.6e3): ALK2
+ACR,Acrolein,29.7913,0,ACROLEIN,explicit
+Propanal,Propanal,0.476809,0,RCHO,SAPRC RCHO = propionaldehyde and higher aldehydes
+Acetone,Acetone,14.4972,0,ACETONE,explicit
+NPROPOL,nPropanol,0,0,ALK4,kOH 5.3e-12 (7.8e3 ppm-1 min-1): ALK4
+MGLY,MGLY,14.8544,0,MGLY,explicit
+Butadiene,Butadiene,10.3801,0,BUTADIENE13,explicit
+1-Butene,1-Butene,12.4658,0,OLE1,kOH 3.1e-11 (4.6e4 ppm-1 min-1 < 7e4): OLE1
+cis-2-Butene,2-Butene,2.18151,0,OLE2,kOH 5.6e-11 (8.3e4): OLE2
+trans-2-Butene,2-Butene,3.0733,0,OLE2,kOH 5.6e-11 (8.3e4): OLE2
+i-Butene,iButene,5.8014,0,OLE2,kOH 5.1e-11 (7.5e4 > 7e4): OLE2
+n-Butane,Butane,4.09685,0,ALK3,kOH 2.1-2.4e-12 (3.1-3.5e3): ALK3
+i-Butane,Butane,1.31933,0,ALK3,kOH 2.1-2.4e-12 (3.1-3.5e3): ALK3
+Butanal,Butanal,1.1411,0,RCHO,higher aldehyde
+MEK,MEK,4.59423,0,MEK,explicit
+NBUTOL,nButanol,1.08849,0,ALK5,kOH 8.5e-12 (1.3e4 > 1e4): ALK5
+ISOP,ISOP,12.028,0,ISOPRENE,explicit
+FURAN,Furan,75.707,0,OLE1,kOH 4.0e-11 (5.9e4): OLE1 (no explicit furan in SAPRC07)
+ALD,RACM_ALD,9.09881,0,RCHO,higher aldehydes
+API,APIN,11.2136,0,APIN,explicit
+BALD,Benzaldehyde,2.07425,0,BALD,explicit
+BEN,Benzene,19.3265,0,BENZENE,explicit
+DIEN,Butadiene,80.1261,0,BUTADIENE13,explicit
+HC5,RACM_HC5,6.2086,0,ALK4,RACM2 HC5 -> ALK4 (kOH 3.4-6.8e-12)
+KET,RACM_KET,5.17086,0,PRD2,RACM2 KET (kOH 1.2e-11) -> PRD2
+LIM,TERP,24.8233,0,TERP,SAPRC TERP = other monoterpenes
+OLI,RACM_OLI,19.0104,0,OLE2,internal olefins -> OLE2
+OLT,RACM_OLT,38.1965,0,OLE1,terminal olefins -> OLE1
+PHEN,Phenol,16.9186,0,CRES,CRES = phenols and cresols
+ROH,RACM_ROH,0,0,ALK4,C3+ alcohols -> ALK4
+TOL,TOL,10.7398,0,TOLUENE,explicit
+XYM,Xylene,18.8304,0,0.3333 MXYL + 0.3333 OXYL + 0.3333 PXYL,xylene isomers split equally
+XYP,Xylene,0,0,0.3333 MXYL + 0.3333 OXYL + 0.3333 PXYL,xylene isomers split equally
+XYO,Xylene,1.383,0,0.3333 MXYL + 0.3333 OXYL + 0.3333 PXYL,xylene isomers split equally
+HOCH2CHO,GLYD,32.7128,0,HOCCHO,explicit (glycolaldehyde)
+ACETOL,Hydroxyacetone,19.6354,0,HACET,explicit
+BIACET,Biacetyl,5.58843,0,BACL,explicit
+PAN,PAN,0.03,0.03,PAN,direct
+PPN,PPN,0.003,0.003,PAN2,PAN2 = PPN and higher PANs
+CH3NO3,CH3NO3,0.0209217,0,RNO3,alkyl nitrates

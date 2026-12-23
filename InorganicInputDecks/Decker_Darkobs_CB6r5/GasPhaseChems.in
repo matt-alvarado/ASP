@@ -1,0 +1,181 @@
+!! GasPhaseChems.in - Williams case, Carbon Bond 6 revision 5 (CB6r5)
+!! ASP
+!! Matt Alvarado, 2004-2013 (c)
+!! Based on MELAM by Donnan Steele, 2000-2004 
+!!
+!! This is the GAS PHASE CHEMISTRY INPUT DECK for ASP		
+!! that is read in by SetGasPhaseChemistry() in GasPhaseChemistry.h
+!!
+!! The following is the full list of gases tracked in the gas phase 
+!! (water vapor is hard coded in and should not be included here)
+!!
+!! Specify the following variables; separating each by a semi-colon and 
+!! including each on a single line for each gas:
+!!	NAME (no more than 15 characters): Make sure this is the same
+!!	     as that used in the other chemical input decks
+!!	CONSTANT?: Some chemicals will be held fixed; and others allowed
+!!	  to evolve with time.  Put a 1 if evolving; 0 if not
+!!	MOLECULAR MASS (g / mole)
+!!	INITIAL CONCENTRATION (ppbv): If this is
+!! 	  a string; the program will look for an input deck of that name
+!!	  in the main directory that contains point-by-point data.  Otherwise 
+!!	  it is homogeneously set to this value.
+!!	BACKGROUND CONCENTRATION (ppbv)
+!!	DEPOSITION VELOCITY (cm/s)
+!!
+!! CONCENTRATION INPUT TYPE FLAG:
+!! (0 if input concentrations are ppbv; 1 if they are mg / m3)
+2; 6305!   !! Flag 2 = initial concentrations (ppbv) read from the 5th column; second value = initial CO (ppbv)
+!
+!!
+!! Use the same name here as in the aerosol chemistry input deck to 
+!! assure proper matching between the two
+!! NOTE: Values below are for the Decker et al. (2021) Darkobs plume, mapped from Decker_Darkobs/; see PublishedPlumesTranslation/
+!! Put CO first to use gasphasechems_scale.pro;Evolve flag;Peroxy Flag;MW;Init Conc;Back Conc;Dep Vel!;;;
+CO	;1	;0;28;6305.03;80;0!
+CO2	;1	;0;43.984;472261;390000;0!
+NO	;1	;0;30.01;43.0145;0;0!
+NO2	;1	;0;46.01;0.0245359;0.1;0!
+O3	;1	;0;48;49.562;84.2;0!
+H2O2	;1	;0;34.01;0.755;0.755;0!
+HONO	;1	;0;47.01;22.6392;0;0!
+SO2	;1	;0;64.06;38.6672;0.12;0!
+HNO3	;1	;0;63.01;0.41;0.41;0!
+HCl	;1	;0;36.46;2.36103;0;0!
+NH3	;1	;0;17.03;135.173;0.001;0!
+H2	;1	;0;2.016;0;0;0!
+CH4	;1	;0;16.04;2370.67;1900;0!
+FORM	;1	;0;30;177.891;0;0!
+MEOH	;1	;0;32;139.63;0;0!
+FACD	;1	;0;46;27.4936;0;0!
+HCN	;1	;0;27.03;33.3952;0;0!
+ETH	;1	;0;28;166.1;0;0!
+ETHA	;1	;0;30.07;48.1074;0;0!
+ALD2	;1	;0;44;78.324;0;0!
+ETOH	;1	;0;46.07;1.96464;0;0!
+AACD	;1	;0;60;114.957;0;0!
+GLY	;1	;0;58;12.3696;0;0!
+ETHY	;1	;0;26;55.5557;0;0!
+OLE	;1	;0;42.1;347.155;0;0!
+PAR	;1	;0;14;223.16;0;0!
+PRPA	;1	;0;44.1;10.1696;0;0!
+ISPD	;1	;0;70.1;17.4821;0;0!
+ALDX	;1	;0;58.1;8.385;0;0!
+ACET	;1	;0;58.1;11.3429;0;0!
+MGLY	;1	;0;72;18.1812;0;0!
+IOLE	;1	;0;56.1;18.9857;0;0!
+KET	;1	;0;72.1;23.0036;0;0!
+ISOP	;1	;0;68.1;9.411;0;0!
+APIN	;1	;0;136.2;8.77377;0;0!
+TOL	;1	;0;92.1;10.026;0;0!
+BENZENE	;1	;0;78.1;15.1215;0;0!
+TERP	;1	;0;136.2;19.4223;0;0!
+CRES	;1	;0;108.1;13.2375;0;0!
+XYLMN	;1	;0;106.2;15.8154;0;0!
+GLYD	;1	;0;60;25.5952;0;0!
+PAN	;1	;0;121.05;0.03;0.03;0!
+PANX	;1	;0;135;0.003;0.003;0!
+NTR1	;1	;0;119.1;0.0163696;0;0!
+Trace	;1	;0;100;1000;0;0!
+O	;1	;0;16;0;0;0!
+NO3	;1	;0;62;0;0;0!
+O1D	;1	;0;16;0;0;0!
+OH	;1	;0;17;0;0;0!
+HO2	;1	;0;33;0;0;0!
+N2O5	;1	;0;108;0;0;0!
+PNA	;1	;0;79;0;0;0!
+H2SO4	;1	;0;98.08;0;0;0!
+C2O3	;1	;2;75;0;0;0!
+MEO2	;1	;0;47;0;0;0!
+RO2	;1	;1;87.1;0;0;0!
+PACD	;1	;0;76;0;0;0!
+CXO3	;1	;2;89;0;0;0!
+XO2H	;1	;0;87.1;0;0;0!
+MEPX	;1	;0;48;0;0;0!
+ROOH	;1	;0;90.1;0;0;0!
+XO2	;1	;0;87.1;0;0;0!
+XO2N	;1	;0;87.1;0;0;0!
+NTR2	;1	;0;135.1;0;0;0!
+HCO3	;1	;0;63;0;0;0!
+XPRP	;1	;0;89.1;0;0;0!
+XPAR	;1	;0;45;0;0;0!
+ROR	;1	;0;29;0;0;0!
+ISO2	;1	;0;117.1;0;0;0!
+SVISO1	;1	;0;132;0;0;0!
+SVISO2	;1	;0;133;0;0;0!
+INTR	;1	;0;147.1;0;0;0!
+ISPX	;1	;0;118.1;0;0;0!
+HPLD	;1	;0;116.1;0;0;0!
+OPO3	;1	;2;115;0;0;0!
+EPOX	;1	;0;118.1;0;0;0!
+EPX2	;1	;0;149.1;0;0;0!
+SVMT1	;1	;0;300;0;0;0!
+SVMT2	;1	;0;200;0;0;0!
+SVMT3	;1	;0;186;0;0;0!
+SVMT4	;1	;0;184;0;0;0!
+SVMT5	;1	;0;170;0;0;0!
+SVMT6	;1	;0;168;0;0;0!
+TERPNRO2	;1	;0;197;0;0;0!
+BZO2	;1	;0;159.1;0;0;0!
+OPEN	;1	;0;84;0;0;0!
+BENZRO2	;1	;0;127;0;0;0!
+TO2	;1	;0;173.1;0;0;0!
+TOLRO2	;1	;0;141;0;0;0!
+XOPN	;1	;0;98.1;0;0;0!
+XLO2	;1	;0;187.1;0;0;0!
+XYLRO2	;1	;0;155;0;0;0!
+NAPH	;1	;0;128.2;0;0;0!
+PAHRO2	;1	;0;187.2;0;0;0!
+CRO	;1	;0;107.1;0;0;0!
+CAT1	;1	;0;124.1;0;0;0!
+CRON	;1	;0;153.1;0;0;0!
+OPAN	;1	;0;161;0;0;0!
+SVAVB2	;1	;0;179;0;0;0!
+SVAVB3	;1	;0;169;0;0;0!
+SVAVB4	;1	;0;158;0;0;0!
+SVAVB1	;1	;0;198;0;0;0!
+SESQ	;1	;0;204;0;0;0!
+SVSQT	;1	;0;273;0;0;0!
+SOAALK	;1	;0;112;0;0;0!
+MTNO3	;1	;0;231;0;0;0!
+PCVOC	;1	;0;170;0;0;0!
+LVPCSOG	;1	;0;170;0;0;0!
+VLVPO1	;1	;0;218;0;0;0!
+VSVPO1	;1	;0;230;0;0;0!
+VSVPO2	;1	;0;241;0;0;0!
+VSVPO3	;1	;0;253;0;0;0!
+VIVPO1	;1	;0;266;0;0;0!
+VLVOO1	;1	;0;136;0;0;0!
+VLVOO2	;1	;0;136;0;0;0!
+VSVOO2	;1	;0;135;0;0;0!
+VSVOO3	;1	;0;134;0;0;0!
+VSVOO1	;1	;0;135;0;0;0!
+CH3NO3	;1	;0;77.04;0;0;0!
+RO2_T	;1	;0;12;0;0;0!
+RCO3_T	;1	;0;12;0;0;0!
+!
+!VBS / organic-phase compounds referenced by the organic dissolution decks (unchanged from the Williams deck)
+!MW from Grieshop et al.; ACP; 2009
+POA1	  	;1	;0;408.0	;0.		;0. 		;0.!
+POA2	  	;1	;0;118.0	;0.		;0. 		;0.!
+POA3	  	;1	;0;216.0	;0.		;0. 		;0.!
+POA4	  	;1	;0;276.0	;0.		;0. 		;0.!
+POA5	  	;1	;0;412.0	;0.		;0. 		;0.!
+POA6	  	;1	;0;166.0	;0.		;0. 		;0.!
+POA7	  	;1	;0;284.0	;0.		;0. 		;0.!
+POA8	  	;1	;0;390.0	;0.		;0. 		;0.!
+LEVO		;1	;0;162.1	;0. 		;0. 		;0.!
+CBIO	  	;1	;0;324.3	;0. 		;0. 		;0.!
+CPD1	  	;1	;0;330.3	;0. 		;0. 		;0.!
+CPD2	  	;1	;0;332.4	;0. 		;0. 		;0.!
+CPD3	  	;1	;0;730.7	;0. 		;0. 		;0.!
+!
+AGLY	;1	;0;66.4;0;0;0!
+AISO3	;1	;0;168.2;0;0;0!
+AOLGA	;1	;0;206;0;0;0!
+AOLGB	;1	;0;248;0;0;0!
+AMTHYD	;1	;0;168;0;0;0!
+O2	;0	;0;32.;2.095e+08;2.095e+08;0!
+N2	;0	;0;28.;7.808e+08;7.808e+08;0!
+OffGas	;0	;0;12.;1000;1000;0!
+END-OF-FILE-012343210-ELIF-FO-DNE
