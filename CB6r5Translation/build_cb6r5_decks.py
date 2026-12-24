@@ -20,9 +20,11 @@ from collections import OrderedDict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, '..', 'InorganicInputDecks'))
 import cmaq2asp as c2a                      # noqa: E402
 import species_map as sm                    # noqa: E402
 import cmaq_oa                              # noqa: E402
+import mapping_check as mc                  # noqa: E402
 
 DECKS = os.path.join(HERE, '..', 'InorganicInputDecks')
 DEF = '/home/claude/usepa/cmaq/CCTM/src/MECHS/cb6r5_ae7_aq/mech_cb6r5_ae7_aq.def'
@@ -109,6 +111,11 @@ def case_entries(case, old_rows):
         for name, v in old_rows.items():
             if name in sm.WILLIAMS_NAMES:
                 ent.append((name, sm.WILLIAMS_NAMES[name], v[3], v[4]))
+        # every emitted species of the deck must be mapped, carried over by build_case (CO2, Trace, O3) or belong to the
+        # organic-aerosol chains copied from the old deck (IVOC/POA/LEVO/CBIO/CPD rows)
+        handled = set(sm.WILLIAMS_NAMES) | {'CO2', 'Trace', 'O3'} | \
+            {n for n in old_rows if re.match(r'^(IVOC|POA|LEVO|CBIO|CPD)', n)}
+        mc.require_mapped('build_cb6r5_decks.case_entries', case, {n: (v[3], v[4]) for n, v in old_rows.items()}, handled)
         return ent
     f = [x for x in os.listdir(ATT) if x.endswith(TABLES[case])][0]
     for name, init, bg in read_jgr_table(os.path.join(ATT, f)):

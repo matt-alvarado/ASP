@@ -110,3 +110,12 @@ and rerun the script before using these decks for science.
 
 ASP parcel model (common_ASP 111426c), all nine decks: see
 `test_runs.txt`.
+
+## Completeness check
+
+`build_mech` calls `check_complete`, which stops the build if a species emitted in the baseline deck (initial - background
+> 1e-6 ppb) reaches neither the mechanism's mapping table, the IVOC/OA rules, `KEEP_TEMPLATE` nor the OXYARO/OTHERO block.
+Rows with an empty mapping (no counterpart in the mechanism) and IVOC bins with no AERO7/CRACMM species (C* >= 1e4) are
+accepted and printed as notes; for WilliamsFlats this is IVOC7 (201 ppb) in CB6r5 and SAPRC07TC/TIC. The shared helper is
+`InorganicInputDecks/mapping_check.py`; the same check runs in the CB6r5 (`case_entries`, also used by the SAPRC07, CRACMM,
+GCHEM and MOZT1 builders), MCM, NEIVA and published-plume builders.

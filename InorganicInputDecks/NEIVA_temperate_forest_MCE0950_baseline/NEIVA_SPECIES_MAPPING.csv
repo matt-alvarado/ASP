@@ -53,6 +53,7 @@ OLI,final_initial_ppb,6.878720608546926
 OLT,final_initial_ppb,8.458878682084329
 PHEN,final_initial_ppb,9.076846184900676
 Propanal,final_initial_ppb,1.8923140347333294
+Propane,final_initial_ppb,0.0
 Propene,final_initial_ppb,58.02625990220739
 ROH,final_initial_ppb,0.0
 SO2,final_initial_ppb,66.65534429533407
@@ -63,4 +64,5 @@ XYP,final_initial_ppb,0.0
 cis-2-Butene,final_initial_ppb,0.3867477185270201
 i-Butane,final_initial_ppb,3.4416942841061755
 i-Butene,final_initial_ppb,1.9164882840339317
+n-Butane,final_initial_ppb,0.0
 trans-2-Butene,final_initial_ppb,0.4413624368990935

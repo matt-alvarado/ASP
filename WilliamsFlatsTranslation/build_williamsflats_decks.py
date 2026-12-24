@@ -47,10 +47,12 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 DECKS = os.path.join(ROOT, 'InorganicInputDecks')
-sys.path[:0] = [os.path.join(ROOT, 'CB6r5Translation'), os.path.join(ROOT, 'MozGCTranslation')]
+sys.path[:0] = [os.path.join(ROOT, 'CB6r5Translation'), os.path.join(ROOT, 'MozGCTranslation'),
+                os.path.join(ROOT, 'InorganicInputDecks')]
 import cmaq_oa  # noqa: E402
 import cmaq_ae  # noqa: E402
 import moz_oa   # noqa: E402
+import mapping_check as mc   # noqa: E402
 
 SRC = os.path.join(HERE, 'zenodo_samasp_decks')
 PHOTO = os.path.join(HERE, 'PhotoRates_TUV531.in')
@@ -243,6 +245,32 @@ def oa_gas(fam, ivoc, mw_of, T_, P_):
         out['IVOC'] = ug_hi * cmaq_oa._ppb_per_ugm3(moz_oa.ASSUMED_IVOC_MW, T_, P_)
         return out
     raise ValueError(fam)
+
+
+def ivoc_routes(fam, names):
+    """gas IVOC bins: (handled by oa_gas, {bin: reason} deliberately dropped)"""
+    handled, dropped = set(), {}
+    for n in names:
+        k = ivoc_k(n)
+        if k is None:
+            continue
+        if fam in ('cracmm', 'ae7') and k not in (cmaq_oa.BIN_MAP if fam == 'cracmm' else cmaq_ae.BIN_MAP):
+            dropped[n] = 'no %s species for this volatility bin (C* >= 1e4)' % ('AERO7' if fam == 'ae7' else 'CRACMM')
+        else:
+            handled.add(n)
+    return handled, dropped
+
+
+def check_complete(builder, target, mech, base, extra_handled=(), extra_accepted=None):
+    """every emitted baseline species must be mapped (mapping table, IVOC rules or extra_handled) or accepted"""
+    _, mapping = read_map(mech)
+    handled = {src for src, terms in mapping if terms} | set(KEEP_TEMPLATE) | set(extra_handled)
+    accepted = {src: 'no counterpart in this mechanism (mapping table)' for src, terms in mapping if not terms}
+    ih, idrop = ivoc_routes(FAMILY[mech], base)
+    handled |= ih
+    accepted.update(idrop)
+    accepted.update(extra_accepted or {})
+    return mc.require_mapped(builder, target, {n: (v[1], v[2]) for n, v in base.items()}, handled, accepted)
 
 
 def oa_particle(fam, species):
@@ -553,6 +581,8 @@ def build_mech(mech, base_dir, notes):
         shutil.rmtree(dst)
     shutil.copytree(os.path.join(DECKS, 'Williams_%s' % mech), dst)
     base = base_values(os.path.join(base_dir, 'GasPhaseChems.in'))
+    notes += check_complete('build_williamsflats_decks', '%s_%s' % (CASE, mech), mech, base,
+                            extra_handled=('OXYARO', 'OTHERO'))           # added below with their own reactions
     got, mw_of = mech_gas(mech, base, T, P)
     # species the Williams deck did not need
     tv = template_values(mech)

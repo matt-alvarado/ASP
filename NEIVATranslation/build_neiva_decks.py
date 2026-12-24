@@ -7,17 +7,30 @@ Per deck (MCE m):  total emitted carbon dC (CO+CO2) is FIXED at the template's v
 Routes (neiva_map.py): explicit species | baseline lumps (carbon-conserving) | IVOC bins by C* (mass-conserving) | skipped.
 Aerosol: OA (particle IVOC3-6, template volatility split), BC and the salts NH4Cl/NH4NO3/KCl/K2SO4 from the NEIVA ions; Nt scaled with mass.
 Unidentified NMOG pool (template IVOC3-7 gas, Akagi-based) = r * identified NEIVA NMOG(m), r fixed from the template at its own MCE.
-Species with no NEIVA data (H2, CH4, PAN, H2O2, HNO3, HCN, ...) keep the template value.
+Template species that NEIVA does not set keep the template value only if listed in TEMPLATE_KEPT (with the reason);
+any other emitted template species stops the build (InorganicInputDecks/mapping_check.py).
 """
 import argparse, os, re, shutil, sys, csv
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, '..', 'InorganicInputDecks'))
 import coverage as cv, mce_fit as mf, neiva_map as nm
+import mapping_check as mc
 
 DECKS = os.path.join(HERE, '..', 'InorganicInputDecks')
 F = 0.0367 * 12.011          # ug C / m3 per ppb of carbon (ambient 288.4 K, 880 mb)
 INORG = {'NO': 'NO', 'NO2': 'NO2', 'NH3': 'NH3', 'HNO2': 'HONO', 'HCl': 'HCl', 'SO2': 'SO2'}
 SALT_MW = dict(NH4Cl=53.49, NH4NO3=80.04, KCl=74.55, K2SO4=174.26)
+# Template species with a fire excess that this builder does not set from NEIVA: their template values are kept.
+# Any other emitted template species that NEIVA does not set stops the build (mapping_check).
+TEMPLATE_KEPT = {
+    'Trace': 'passive dilution tracer',
+    'PAN': 'initial PAN of the template plume (secondary; not an emission in NEIVA)',
+    'NPROPOL': 'not in the NEIVA profile',
+    'H2': 'NEIVA has hydrogen (inorganic gas) but INORG does not use it',
+    'CH4': 'NEIVA has methane but it is not routed (neiva_map skips it)',
+    'HCN': "NEIVA has HCN but neiva_map routes it to 'skip' (no carbon)",
+}
 ION_MW = dict(sulfate=96.06, nitrate=62.0, chloride=35.45, ammonium=18.04, potassium=39.10)
 
 
@@ -82,7 +95,10 @@ def build(args):
         for _, r in d.iterrows():
             if r.route == 'skip': continue
             y = yv(r, m)
-            if y <= 0: continue
+            if y <= 0:
+                # fit extrapolates to <= 0 at this MCE: zero excess (the template value must not leak through)
+                if r.route == 'explicit': expl.setdefault(r.target, 0.0)
+                continue
             if r.route == 'explicit': expl[r.target] = expl.get(r.target, 0.0) + y * dC * 12.011 / r.mm
             elif r.route == 'lump':
                 lump[r.target] += y * dC * 12.011 / r.mm * r.nC / nm.LUMPS[r.target]
@@ -103,6 +119,10 @@ def build(args):
             if len(q) and q.iloc[0].n:
                 rrow = q.iloc[0]; M = float(ef.at[int(rrow.row), 'mm'])
                 touched[sp] = yv(rrow, m) * dC * 12.011 / M + g(sp)[1]
+        notes = mc.require_mapped('build_neiva_decks', 'NEIVA MCE %.3f on %s' % (m, args.template),
+                                  {n: g(n) for n in rr}, set(touched), TEMPLATE_KEPT)
+        if m == round(float(args.mce[0]), 4):
+            for n_ in notes: print('  kept from template: ' + n_)
         for n, v in touched.items():
             if n not in rr: raise SystemExit('template has no species ' + n)
             setrow(L, rr, n, v)

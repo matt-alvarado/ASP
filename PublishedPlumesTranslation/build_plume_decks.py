@@ -324,11 +324,7 @@ def build_mech(case, mech, base_dir, met, notes, er, dco):
         got['CSL'][0] -= csl
         assert got['CSL'][0] > -1e-9, got['CSL']
     # every emitted baseline species must reach this mechanism (the mapping tables only list the Williams species)
-    _, mapping = W.read_map(mech)
-    mapped = {src for src, terms in mapping if terms} | set(EXTRA_MAP[mech]) | set(W.KEEP_TEMPLATE)
-    lost = [n for n, (mw, ini, bg) in base.items() if ini - bg > 1e-6 and n not in mapped and W.ivoc_k(n) is None]
-    if lost:
-        raise KeyError('%s: emitted baseline species with no mapping: %s' % (mech, ', '.join(lost)))
+    notes += W.check_complete('build_plume_decks', os.path.basename(dst), mech, base, extra_handled=EXTRA_MAP[mech])
     tv = W.template_values(mech)
     need = set(got)
     if fam == 'ae7':      # particle organics of the smoke mode map to AERO7 POA species even when their gas is zero

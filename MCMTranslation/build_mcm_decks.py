@@ -12,6 +12,7 @@ import csv, glob, os, re, shutil, sys, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'CB6r5Translation'))
 import build_cb6r5_decks as b6                       # noqa: E402
+import mapping_check as mc                           # noqa: E402
 from mcm2asp import *                                # noqa: E402
 from baseline_mech import read_baseline, ren, renamed_line   # noqa: E402
 
@@ -125,6 +126,8 @@ def build_case(case, tr, mcm_lines, mcm_nums):
             if v[3] != 0 or v[4] != 0 or n in SPECIAL_KEEP or re.match(r'^(IVOC|POA|LEVO|CBIO|CPD)', n):
                 used.setdefault(n, 1)
     for n in SPECIAL_KEEP: used.setdefault(n, 1)
+    mc.require_mapped('build_mcm_decks', '%s_MCM331' % case, {n: (v[3], v[4]) for n, v in renamed_rows.items()},
+                      set(used) | set(NEUTRAL))
     rows = species_rows(renamed_rows, [n for n in used if n != 'CO'], tr)
     for n in used:
         if n not in tr.species and n not in renamed_rows:

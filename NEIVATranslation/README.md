@@ -15,3 +15,9 @@ Method
 * Template's unidentified-NMOG pool (gas IVOC3-7) is kept as a constant multiple of NEIVA identified NMOG (`--no-unid-scale` to keep it per unit dCO instead).
 * Species without NEIVA data (H2, CH4, PAN, PPN, HCN, H2O2, HNO3, 1-propanol) keep the template value. Salts NH4Cl/NH4NO3/KCl/K2SO4 from the NEIVA ions; Nt scales with aerosol mass.
 * Temperate-forest data cover MCE 0.781-0.968; the 0.975 deck is an extrapolation (BC especially). Each deck has NEIVA_PROVENANCE.txt and NEIVA_SPECIES_MAPPING.csv.
+* Completeness check (`InorganicInputDecks/mapping_check.py`): every species with a fire excess in the template deck must be set
+  from NEIVA or be listed in `TEMPLATE_KEPT` with a reason (Trace, H2, CH4, HCN, NPROPOL, PAN keep the template value).
+  A species whose MCE fit is <= 0 at a deck's MCE now gets zero excess. Before this fix such species kept the Williams template
+  value: Propane and n-Butane at MCE 0.950, and 13 species at 0.975 (MEOH 165 ppb, Acetaldehyde 57, Ethane 53, MGLY 45, MEK 15,
+  Acetone 12, Propane 18, n-Butane 10, Butanal, Propanal, ETOH, butenes, BALD). The 0.950 and 0.975 decks were rebuilt;
+  0.800-0.925 are unchanged. Model results for the two rebuilt decks predate the fix.
