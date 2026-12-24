@@ -29,8 +29,8 @@ import mapping_check as mc                  # noqa: E402
 
 DECKS = os.path.join(HERE, '..', 'InorganicInputDecks')
 DEF = os.path.join(os.environ.get('ASP_CMAQ_DIR', '/home/claude/usepa/cmaq'), 'CCTM/src/MECHS/cb6r5_ae7_aq/mech_cb6r5_ae7_aq.def')
-# folder with the Alvarado & Prinn (2009) JGR auxiliary tables S1-S3 (only the Otavi, Alaska and Timbavati cases need it)
-ATT = os.environ.get('ASP_JGR_TABLES_DIR') or next(iter(sorted(glob.glob('/mnt/user-data/attachments/7be0c5a0*'))), None)
+# Alvarado & Prinn (2009) JGR auxiliary tables S1-S3, doi:10.1029/2008JD011144 (only Otavi, Alaska and Timbavati need them)
+ATT = os.environ.get('ASP_JGR_TABLES_DIR') or os.path.join(HERE, 'jgr_tables')
 TABLES = {'Otavi': 'jgrd15228-sup-0002-ts01.txt', 'Alaska': 'jgrd15228-sup-0003-ts02.txt',
           'Timbavati': 'jgrd15228-sup-0004-ts03.txt'}
 CASES = ['Williams', 'Otavi', 'Alaska', 'Timbavati']

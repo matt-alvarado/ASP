@@ -1,0 +1,16 @@
+Table 1. Model Parameters for the Otavi, Alaska, and Timbavati Plumes
+
+
+Parameter	Otavia	Alaskab	Timbavatib
+Date	13 Sep 2000	27 Jun 1997	7 Sep 2000
+Latitude	-19.7degree	63.46degree	-24.38degree
+Longitude	17.6degree	-158.65degree	31.25degree
+Temperature (K)	290	280.6	288
+Pressure (mbar)	730	846.5	900
+Relative humidity	10%	72%	45%
+Surface albedo	0.15	0.10	0.15
+Ozone column (DU)	349.13	320	288
+Time of model start (UT)	1100	0052	0845
+
+aValues taken from Jost et al. [2003].
+bValues taken from Mason et al. [2006, Table III].

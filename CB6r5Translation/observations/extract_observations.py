@@ -14,9 +14,22 @@ import pdfplumber
 from pdfdigitize import Panel
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-D = os.environ.get('ASP_JGR_TABLES_DIR') or glob.glob('/mnt/user-data/attachments/7be0c5a0*')[0]
-JGR = pdfplumber.open(glob.glob(D + '/f0200068*')[0])
-ACP = pdfplumber.open(glob.glob(D + '/c53f7496*')[0])
+# Folder with the two paper PDFs (publisher versions; page numbers and panel boxes below are for those layouts):
+#   Alvarado & Prinn (2009) JGR 114, D09306, doi:10.1029/2008JD011144   e.g. 2008JD011144.pdf
+#   Alvarado et al. (2015) ACP 15, 6667, doi:10.5194/acp-15-6667-2015    acp-15-6667-2015.pdf
+D = os.environ.get('ASP_PAPERS_DIR') or next(iter(glob.glob('/mnt/user-data/attachments/7be0c5a0*')), '.')
+
+
+def find_pdf(*patterns):
+    for pat in patterns:
+        hits = sorted(glob.glob(os.path.join(D, pat)))
+        if hits:
+            return pdfplumber.open(hits[0])
+    raise SystemExit('no PDF matching %s in %s (set ASP_PAPERS_DIR)' % (' or '.join(patterns), D))
+
+
+JGR = find_pdf('f0200068*', '*2008JD011144*.pdf', '*JD011144*.pdf')
+ACP = find_pdf('c53f7496*', '*acp-15-6667-2015*.pdf')
 # deck backgrounds (ppb) used by ASP's own dX/dCO definition  (X - X_bg)/(CO - CO_bg)
 BG = {'Williams': dict(CO=129.213, O3=0.0), 'Otavi': dict(CO=250.0, O3=85.0),
       'Alaska': dict(CO=100.0, O3=32.5), 'Timbavati': dict(CO=182.0, O3=35.7)}
