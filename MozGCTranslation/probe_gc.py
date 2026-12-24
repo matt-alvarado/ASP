@@ -4,7 +4,7 @@ decaying in a large excess of its partner), run ASP, and compare the measured de
 import os, re, sys, shutil, math, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import gc_rates as g, verify_gc as v
-SRC = '/home/claude/asp/InorganicInputDecks/Williams'; OUT = '/home/claude/work/probe'
+SRC = os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'InorganicInputDecks'), 'Williams'); OUT = os.environ.get('ASP_PROBE_DIR', '/home/claude/work/probe')
 T, P = 288.4, 880.0
 def build():
     tr = g.GCTranslator(); pick = collections.OrderedDict()

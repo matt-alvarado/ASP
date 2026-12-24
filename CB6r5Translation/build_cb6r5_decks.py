@@ -10,6 +10,7 @@
 Also writes SPECIES_MAPPING.csv in each new deck directory and CB6r5_README.md next to this script.
 """
 import csv
+import glob
 import json
 import math
 import os
@@ -27,8 +28,9 @@ import cmaq_oa                              # noqa: E402
 import mapping_check as mc                  # noqa: E402
 
 DECKS = os.path.join(HERE, '..', 'InorganicInputDecks')
-DEF = '/home/claude/usepa/cmaq/CCTM/src/MECHS/cb6r5_ae7_aq/mech_cb6r5_ae7_aq.def'
-ATT = [d for d in os.popen('ls -d /mnt/user-data/attachments/7be0c5a0*').read().split()][0]
+DEF = os.path.join(os.environ.get('ASP_CMAQ_DIR', '/home/claude/usepa/cmaq'), 'CCTM/src/MECHS/cb6r5_ae7_aq/mech_cb6r5_ae7_aq.def')
+# folder with the Alvarado & Prinn (2009) JGR auxiliary tables S1-S3 (only the Otavi, Alaska and Timbavati cases need it)
+ATT = os.environ.get('ASP_JGR_TABLES_DIR') or next(iter(sorted(glob.glob('/mnt/user-data/attachments/7be0c5a0*'))), None)
 TABLES = {'Otavi': 'jgrd15228-sup-0002-ts01.txt', 'Alaska': 'jgrd15228-sup-0003-ts02.txt',
           'Timbavati': 'jgrd15228-sup-0004-ts03.txt'}
 CASES = ['Williams', 'Otavi', 'Alaska', 'Timbavati']
@@ -117,6 +119,8 @@ def case_entries(case, old_rows):
             {n for n in old_rows if re.match(r'^(IVOC|POA|LEVO|CBIO|CPD)', n)}
         mc.require_mapped('build_cb6r5_decks.case_entries', case, {n: (v[3], v[4]) for n, v in old_rows.items()}, handled)
         return ent
+    if not ATT or not os.path.isdir(ATT):
+        raise SystemExit('%s case needs the JGR auxiliary tables: set ASP_JGR_TABLES_DIR to the folder holding %s' % (case, TABLES[case]))
     f = [x for x in os.listdir(ATT) if x.endswith(TABLES[case])][0]
     for name, init, bg in read_jgr_table(os.path.join(ATT, f)):
         key = sm.JGR_NAMES.get(name.strip())

@@ -30,8 +30,8 @@ from collections import OrderedDict
 
 import cmaq_oa
 
-MECHS = '/home/claude/usepa/cmaq/CCTM/src/MECHS/'
-AERO = '/home/claude/usepa/cmaq/CCTM/src/aero/'
+MECHS = os.path.join(os.environ.get('ASP_CMAQ_DIR', '/home/claude/usepa/cmaq'), 'CCTM', 'src', 'MECHS') + '/'
+AERO = os.path.join(os.environ.get('ASP_CMAQ_DIR', '/home/claude/usepa/cmaq'), 'CCTM', 'src', 'aero') + '/'
 SPEC = {'CB6R5': ('cb6r5_ae7_aq', 'aero7'), 'SAPRC07TC': ('saprc07tc_ae6_aq', 'aero6'), 'SAPRC07TIC': ('saprc07tic_ae7i_aq', 'aero7')}
 R = 8.314462618
 ASOA_CSTAR, ASOA_ENTH = 1e-10, 1.0e3            # CMAQ nonvolatile species

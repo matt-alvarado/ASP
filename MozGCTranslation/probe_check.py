@@ -1,7 +1,7 @@
 import sys, os, math, pickle, glob, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import verify_gc as v
-OUT = '/home/claude/work/probe'; T, P = 288.4, 880.0
+OUT = os.environ.get('ASP_PROBE_DIR', '/home/claude/work/probe'); T, P = 288.4, 880.0
 data = {}
 def fl(x):
     try: return float(x)

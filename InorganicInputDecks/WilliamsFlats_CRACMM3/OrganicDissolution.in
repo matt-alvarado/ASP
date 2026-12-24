@@ -94,5 +94,4 @@ AISO3OS <=> AISO3OS	; 1.0;	1.	; 1.1491e-17	; 1.0	; ! C*298 = 1e-10
 AISO4 <=> AISO4	; 1.0;	1.	; 1.4779e-17	; 1.0	; ! C*298 = 1e-10
 AISO5 <=> AISO5	; 1.0;	1.	; 1.6552e-17	; 1.0	; ! C*298 = 1e-10
 AHOM <=> AHOM	; 1.0;	1.	; 9.9375e-18	; 1.0	; ! C*298 = 1e-10
-! CMAQ uptake / particle-phase products: nonvolatile (C*(298) = 1e-10 ug/m3)
 AMTN1 <=> AMTN1	; 1.0;	1.	; 9.4824e-18	; 1.0	; ! C*298 = 1e-10

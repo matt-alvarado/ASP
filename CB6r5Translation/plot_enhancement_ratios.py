@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 
 root, out = sys.argv[1], sys.argv[2]
 OBS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'observations', 'observed_raw.json')))
-DECKS = '/home/claude/asp/InorganicInputDecks'
+DECKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'InorganicInputDecks')
 CASES = ['Williams', 'Otavi', 'Alaska', 'Timbavati']
 TP = {'Williams': (288.4, 880.0), 'Otavi': (290.0, 730.0), 'Alaska': (280.6, 846.5), 'Timbavati': (288.0, 900.0)}
 

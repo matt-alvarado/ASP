@@ -1,6 +1,7 @@
 """Parser for the GEOS-Chem fullchem.eqn (KPP) equations."""
+import os
 import re
-GCDIR = '/home/claude/geoschem/geos-chem/KPP/fullchem/'
+GCDIR = os.path.join(os.environ.get('ASP_GEOSCHEM_DIR', '/home/claude/geoschem/geos-chem'), 'KPP/fullchem') + '/'
 
 def _sp(s):
     out = []

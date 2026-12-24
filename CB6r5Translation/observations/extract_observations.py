@@ -14,7 +14,7 @@ import pdfplumber
 from pdfdigitize import Panel
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-D = glob.glob('/mnt/user-data/attachments/7be0c5a0*')[0]
+D = os.environ.get('ASP_JGR_TABLES_DIR') or glob.glob('/mnt/user-data/attachments/7be0c5a0*')[0]
 JGR = pdfplumber.open(glob.glob(D + '/f0200068*')[0])
 ACP = pdfplumber.open(glob.glob(D + '/c53f7496*')[0])
 # deck backgrounds (ppb) used by ASP's own dX/dCO definition  (X - X_bg)/(CO - CO_bg)

@@ -21,7 +21,7 @@ import re
 import cmaq_ae
 import cmaq_oa
 
-MECHS = '/home/claude/usepa/cmaq/CCTM/src/MECHS/'
+MECHS = os.path.join(os.environ.get('ASP_CMAQ_DIR', '/home/claude/usepa/cmaq'), 'CCTM', 'src', 'MECHS') + '/'
 NML = {'CB6R5': 'cb6r5_ae7_aq', 'SAPRC07TC': 'saprc07tc_ae6_aq', 'SAPRC07TIC': 'saprc07tic_ae7i_aq', 'CRACMM2': 'cracmm2', 'CRACMM3': 'cracmm3'}
 GAMMA_GLY = 2.9e-3
 BEGIN, END = '!! CMAQ_HET_BEGIN', '!! CMAQ_HET_END'

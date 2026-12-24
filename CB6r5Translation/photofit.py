@@ -6,11 +6,12 @@ A label's rate is J = sum_b a_b * F_b * CS_b * EQY_b where a_b is the (unknown) 
 for the case at hand.  a_b(t) is obtained, for every time row of the case's TUV table, by non-negative
 least squares against the TUV columns that have an unambiguous CMAQ analogue (relative residuals).
 """
+import os
 import re
 import numpy as np
 from scipy.optimize import nnls
 
-MECHS = '/home/claude/usepa/cmaq/CCTM/src/MECHS/'
+MECHS = os.path.join(os.environ.get('ASP_CMAQ_DIR', '/home/claude/usepa/cmaq'), 'CCTM', 'src', 'MECHS') + '/'
 
 
 def read_csqy(path):

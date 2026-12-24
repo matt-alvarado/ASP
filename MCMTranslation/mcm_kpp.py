@@ -1,6 +1,7 @@
 """Parser for MCM v3.3.1 KPP files (species, equations, constants)."""
+import os
 import re, collections
-D='/home/claude/mcm_src/mcm331/mcm_3-3-1_windows/'
+D = os.environ.get('ASP_MCM_DIR', '/home/claude/mcm_src/mcm331/mcm_3-3-1_windows').rstrip('/') + '/'
 def read_eqn(path=D+'mcm_3-3-1_kpp_complete.eqn'):
     txt=open(path,errors='ignore').read()
     body=txt.split('#EQUATIONS')[1]

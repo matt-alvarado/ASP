@@ -74,7 +74,7 @@ def mcm_species():
     return sp
 
 def ro2_list():
-    return set(x.strip() for x in open('/home/claude/mcm_src/AtChem2/mcm/peroxy-radicals_v3.3.1') if x.strip())
+    return set(x.strip() for x in open(os.path.join(os.environ.get('ASP_ATCHEM2_DIR', '/home/claude/mcm_src/AtChem2'), 'mcm', 'peroxy-radicals_v3.3.1')) if x.strip())
 
 def fmt(x):
     if abs(x) < 1e-300: return '0'

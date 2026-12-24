@@ -18,7 +18,7 @@ import math
 import os
 import re
 
-ORG_DEFN = '/home/claude/usepa/cmaq/CCTM/src/aero/cracmm/ORG_DEFN.F'
+ORG_DEFN = os.path.join(os.environ.get('ASP_CMAQ_DIR', '/home/claude/usepa/cmaq'), 'CCTM/src/aero/cracmm/ORG_DEFN.F')
 R = 8.314462618
 # ASP IVOCk (C* = 10^(k-3) ug/m3) -> CMAQ oxygenated species of the same C*, lowest O:C available
 BIN_MAP = {1: 'VROCN2OXY2', 2: 'VROCN1OXY1', 3: 'VROCP0OXY2', 4: 'VROCP1OXY1', 5: 'VROCP2OXY2', 6: 'VROCP3OXY2',

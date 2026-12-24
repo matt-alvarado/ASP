@@ -90,5 +90,4 @@ AISO3OS       ;1	;216.20	; 1.5 ;       1.0; 1.0;
 AISO4         ;1	;168.10	; 1.5 ;       1.0; 1.0;
 AISO5         ;1	;150.10	; 1.5 ;       1.0; 1.0;
 AHOM          ;1	;250.00	; 1.5 ;       1.0; 1.0;
-!CMAQ particle-phase products of uptake / particle-phase reactions (nonvolatile, one ASP species with its gas partner)
 AMTN1         ;1	;262.00	; 1.5 ;       1.0; 1.0;

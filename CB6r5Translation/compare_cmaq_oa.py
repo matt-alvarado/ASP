@@ -39,7 +39,7 @@ def oa_series(run):
 
 
 def co_bg(case):
-    for ln in open(f'/home/claude/asp/InorganicInputDecks/{case}/GasPhaseChems.in', errors='ignore'):
+    for ln in open(os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'InorganicInputDecks'), case, 'GasPhaseChems.in'), errors='ignore'):
         f = [x.strip() for x in ln.split('!')[0].split(';')]
         if f[0] == 'CO' and len(f) >= 7: return float(f[5])
 

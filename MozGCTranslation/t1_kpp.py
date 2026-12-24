@@ -1,6 +1,7 @@
 """Parser for the WRF-Chem KPP T1_MOZCART equation file."""
+import os
 import re
-T1DIR = '/home/claude/geoschem/wrf/chem/KPP/mechanisms/t1_mozcart/'
+T1DIR = os.path.join(os.environ.get('ASP_WRF_DIR', '/home/claude/geoschem/wrf'), 'chem/KPP/mechanisms/t1_mozcart') + '/'
 
 def _sp(s):
     out = []

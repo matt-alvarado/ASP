@@ -266,9 +266,11 @@ def build_case(case, mech):
                 nphoto=len(tr.photo.cols), nperoxy=n_perox, ivoc=ivoc)
 
 
-def set_all_run_lengths():
-    for d in sorted(glob.glob(os.path.join(DECKS, '*', 'ASPInputDeck.in'))):
-        set_runlength(os.path.dirname(d))
+def set_all_run_lengths(cases=None):
+    """RUN_MIN for the four original cases and their mechanism decks only (other decks, e.g. Decker_*, set their own)"""
+    for cs in (cases or CASES):
+        for d in sorted(glob.glob(os.path.join(DECKS, cs, 'ASPInputDeck.in')) + glob.glob(os.path.join(DECKS, cs + '_*', 'ASPInputDeck.in'))):
+            set_runlength(os.path.dirname(d))
 
 
 if __name__ == '__main__':
@@ -280,4 +282,4 @@ if __name__ == '__main__':
             r = build_case(cs, mech)
             print('%-10s %-11s %d reactions, %d species (%d peroxy), %d photolysis columns' %
                   (cs, mech, len(r['tr'].lines), r['nspecies'], r['nperoxy'], r['nphoto']))
-    set_all_run_lengths()
+    set_all_run_lengths(cases)

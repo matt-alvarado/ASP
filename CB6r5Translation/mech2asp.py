@@ -23,6 +23,7 @@ All rate forms are recognised *structurally* (not by reaction label):
   NO + NO + O2                                      3-body flag 2 with [O2] = 0.2095 [M]
 Flags 13 (1-body) and 4 (3-body) need common_asp >= 40c1760.
 """
+import os
 import math
 import re
 from collections import OrderedDict
@@ -31,7 +32,7 @@ import cmaq2asp as c2a
 from cmaq2asp import Mair, fmt, ncd, side_str, KB, O2_FRAC, C_H2O_TEST, TEST_POINTS
 from cmaq_def import read_classified
 
-MECHS = '/home/claude/usepa/cmaq/CCTM/src/MECHS/'
+MECHS = os.path.join(os.environ.get('ASP_CMAQ_DIR', '/home/claude/usepa/cmaq'), 'CCTM', 'src', 'MECHS') + '/'
 CMAQ_ENV = {'M', 'O2', 'N2'}
 
 
