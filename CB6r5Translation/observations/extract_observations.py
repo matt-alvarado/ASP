@@ -28,7 +28,7 @@ def find_pdf(*patterns):
     raise SystemExit('no PDF matching %s in %s (set ASP_PAPERS_DIR)' % (' or '.join(patterns), D))
 
 
-JGR = find_pdf('f0200068*', '*2008JD011144*.pdf', '*JD011144*.pdf')
+JGR = find_pdf('f0200068*', '*2008JD011144*.pdf', '*JD011144*.pdf', '*2009*Alvarado*Formation_of_ozone*.pdf')
 ACP = find_pdf('c53f7496*', '*acp-15-6667-2015*.pdf')
 # deck backgrounds (ppb) used by ASP's own dX/dCO definition  (X - X_bg)/(CO - CO_bg)
 BG = {'Williams': dict(CO=129.213, O3=0.0), 'Otavi': dict(CO=250.0, O3=85.0),
